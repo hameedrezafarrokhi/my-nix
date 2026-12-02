@@ -7,7 +7,7 @@
 #         master.url = "github:NixOS/nixpkgs/master";
         unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
           stable.url = "github:NixOS/nixpkgs/nixos-26.11";
-      old-stable.url = "github:NixOS/nixpkgs/nixos-26.01";
+      old-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
           _25-11.url = "github:NixOS/nixpkgs/nixos-25.11";
 #         _25-05.url = "github:NixOS/nixpkgs/nixos-25.05";
 #       fallback.url = "github:NixOS/nixpkgs/a82ccc39b39b621151d6732718e3e250109076fa";
