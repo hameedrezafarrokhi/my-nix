@@ -5,7 +5,7 @@
   environment.systemPackages = [
 
    #pkgs.vitetris
-    mypkgs.old-stable.vitetris
+    mypkgs."_25-11".vitetris
 
     pkgs.gorched
     pkgs.curseofwar

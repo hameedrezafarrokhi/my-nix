@@ -19,7 +19,7 @@ in
 
   boot = {
    #kernelPackages = lib.mkForce pkgs.linuxPackages_6_12;
-    kernelPackages = lib.mkForce pkgs.linuxPackages_6_18;
+   #kernelPackages = lib.mkForce pkgs.linuxPackages_6_18;
    #kernelPackages = lib.mkForce pkgs.linuxPackages_7_0;
    #extraModulePackages = [ config.hardware.nvidia.package.bin ];  # DOES NOTHING
     kernelModules = [   # HANDLED BY NIXOS AND NVIDIA OPTIONS
@@ -364,12 +364,6 @@ in
 
             #${pkgs.util-linux}/bin/runuser -u "${admin}" -- ${pkgs.proton-vpn-cli}/bin/protonvpn disconnect || true && \
             #${pkgs.procps}/bin/pkill protonvpn || true && \
-
-
-       #proton-vpn-old = pkgs.writeShellScriptBin "proton-vpn-old" ''
-       #  ${mypkgs.old-stable.protonvpn-gui}/bin/protonvpn-app
-       #'';
-
             #${pkgs.util-linux}/bin/runuser -u "${admin}" -- ${proton-vpn-old}/bin/proton-vpn-old || true & \
 
   powerManagement = {

@@ -108,7 +108,7 @@ in
     programs = {
       my-light = {            # DEPRICATED (But Polybar Light Module depends on it, make an alternative module for polybar before removing this)
         enable = true;
-        package = mypkgs.old-stable.light;
+        package = mypkgs."_25-11".light;
         brightnessKeys = {
           enable = true;   # illum handles this for me
           minBrightness = 0.1;

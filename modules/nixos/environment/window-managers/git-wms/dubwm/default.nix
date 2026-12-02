@@ -5,7 +5,7 @@ with lib;
 let
 
   cfg = config.services.xserver.windowManager.dubwm;
-  dubwm = mypkgs.old-stable.callPackage ./dubwm.nix { };
+  dubwm = mypkgs."_25-11".callPackage ./dubwm.nix { };
 
 in
 

@@ -23,7 +23,7 @@ in
       default = [
         pkgs.rofi
         pkgs.dunst
-        mypkgs.old-stable.light
+        mypkgs."_25-11".light
         pkgs.hsetroot
         pkgs.feh
         pkgs.rxvt-unicode
@@ -32,7 +32,7 @@ in
         [
           pkgs.rofi
           pkgs.dunst
-          mypkgs.old-stable.light
+          mypkgs."_25-11".light
           pkgs.hsetroot
           pkgs.feh
           pkgs.rxvt-unicode

@@ -3,11 +3,12 @@
   inputs = {
 
   # NIXPKGS
-         nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+         nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 #         master.url = "github:NixOS/nixpkgs/master";
         unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-          stable.url = "github:NixOS/nixpkgs/nixos-26.05";
-      old-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
+          stable.url = "github:NixOS/nixpkgs/nixos-26.11";
+      old-stable.url = "github:NixOS/nixpkgs/nixos-26.01";
+          _25-11.url = "github:NixOS/nixpkgs/nixos-25.11";
 #         _25-05.url = "github:NixOS/nixpkgs/nixos-25.05";
 #       fallback.url = "github:NixOS/nixpkgs/a82ccc39b39b621151d6732718e3e250109076fa";
 
@@ -102,6 +103,7 @@
       unstable = import inputs.unstable   {system=system;config=pkgsConf;};
         stable = import inputs.stable     {system=system;config=pkgsConf;};
     old-stable = import inputs.old-stable {system=system;config=pkgsConf;};
+        _25-11 = import inputs."_25-11"   {system=system;config=pkgsConf;};
 #       _25-05 = import inputs."_25-05"   {system=system;config=pkgsConf;};
 #     fallback = import inputs.fallback   {system=system;config=pkgsConf;};
     };
