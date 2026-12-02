@@ -1,0 +1,172 @@
+diff -ruN a/doc/bspwm.1.asciidoc b/doc/bspwm.1.asciidoc
+--- a/doc/bspwm.1.asciidoc	2026-10-26 17:55:40.330308596 +0330
++++ b/doc/bspwm.1.asciidoc	2026-10-26 17:55:40.334112791 +0330
+@@ -810,6 +810,16 @@
+ 'window_gap'::
+ 	Size of the gap that separates windows.
+ 
++'window_gap_extra_x'::
++	Extra horizontal gap added to 'window_gap' between windows that are
++	side by side (e.g. to make room for left/right title bars). It does not
++	apply to the gap between a window and the edge of the screen/padding.
++	Global setting only. Defaults to 0.
++
++'window_gap_extra_y'::
++	Same as 'window_gap_extra_x', but for the vertical gap between windows
++	that are stacked on top of each other (e.g. top/bottom title bars).
++
+ Node Settings
+ ~~~~~~~~~~~~~
+ 
+diff -ruN a/src/messages.c b/src/messages.c
+--- a/src/messages.c	2026-10-26 17:55:40.331095175 +0330
++++ b/src/messages.c	2026-10-26 17:55:40.334991346 +0330
+@@ -1640,6 +1640,16 @@
+ 	SET_STR(external_rules_command)
+ 	SET_STR(status_prefix)
+ #undef SET_STR
++	} else if (streq("window_gap_extra_x", name)) {
++		if (sscanf(value, "%i", &window_gap_extra_x) != 1) {
++			fail(rsp, "config: %s: Invalid value: '%s'.\n", name, value);
++			return;
++		}
++	} else if (streq("window_gap_extra_y", name)) {
++		if (sscanf(value, "%i", &window_gap_extra_y) != 1) {
++			fail(rsp, "config: %s: Invalid value: '%s'.\n", name, value);
++			return;
++		}
+ 	} else if (streq("split_ratio", name)) {
+ 		double r;
+ 		if (sscanf(value, "%lf", &r) == 1 && r > 0 && r < 1) {
+@@ -1826,7 +1836,11 @@
+ 
+ void get_setting(coordinates_t loc, char *name, FILE* rsp)
+ {
+-	if (streq("split_ratio", name)) {
++	if (streq("window_gap_extra_x", name)) {
++		fprintf(rsp, "%i", window_gap_extra_x);
++	} else if (streq("window_gap_extra_y", name)) {
++		fprintf(rsp, "%i", window_gap_extra_y);
++	} else if (streq("split_ratio", name)) {
+ 		fprintf(rsp, "%lf", split_ratio);
+ 	} else if (streq("border_width", name)) {
+ 		if (loc.node != NULL) {
+diff -ruN a/src/settings.c b/src/settings.c
+--- a/src/settings.c	2026-10-26 17:55:40.331534682 +0330
++++ b/src/settings.c	2026-10-26 17:55:40.335300712 +0330
+@@ -39,6 +39,8 @@
+ padding_t padding;
+ padding_t monocle_padding;
+ int window_gap;
++int window_gap_extra_x;
++int window_gap_extra_y;
+ unsigned int border_width;
+ double split_ratio;
+ child_polarity_t initial_polarity;
+@@ -100,6 +102,8 @@
+ 	padding = (padding_t) PADDING;
+ 	monocle_padding = (padding_t) MONOCLE_PADDING;
+ 	window_gap = WINDOW_GAP;
++	window_gap_extra_x = WINDOW_GAP_EXTRA_X;
++	window_gap_extra_y = WINDOW_GAP_EXTRA_Y;
+ 	border_width = BORDER_WIDTH;
+ 	split_ratio = SPLIT_RATIO;
+ 	initial_polarity = SECOND_CHILD;
+diff -ruN a/src/settings.h b/src/settings.h
+--- a/src/settings.h	2026-10-26 17:55:40.331546309 +0330
++++ b/src/settings.h	2026-10-26 17:55:40.335313970 +0330
+@@ -40,6 +40,8 @@
+ #define PADDING              {0, 0, 0, 0}
+ #define MONOCLE_PADDING      {0, 0, 0, 0}
+ #define WINDOW_GAP           6
++#define WINDOW_GAP_EXTRA_X   0
++#define WINDOW_GAP_EXTRA_Y   0
+ #define BORDER_WIDTH         1
+ #define SPLIT_RATIO          0.5
+ #define AUTOMATIC_SCHEME     SCHEME_LONGEST_SIDE
+@@ -79,6 +81,8 @@
+ extern padding_t padding;
+ extern padding_t monocle_padding;
+ extern int window_gap;
++extern int window_gap_extra_x;
++extern int window_gap_extra_y;
+ extern unsigned int border_width;
+ extern double split_ratio;
+ extern child_polarity_t initial_polarity;
+diff -ruN a/src/tree.c b/src/tree.c
+--- a/src/tree.c	2026-10-26 17:55:40.331599243 +0330
++++ b/src/tree.c	2026-10-26 17:55:40.335363112 +0330
+@@ -65,6 +65,11 @@
+ 		rect.y += d->window_gap;
+ 		rect.width -= d->window_gap;
+ 		rect.height -= d->window_gap;
++		/* The extra gaps only separate windows from each other: every leaf
++		 * gives up window_gap + extra on its right/bottom side, so grow the
++		 * root by the extra amount to keep the screen-edge gaps unchanged. */
++		rect.width += window_gap_extra_x;
++		rect.height += window_gap_extra_y;
+ 	}
+ 
+ 	apply_layout(m, d, d->root, rect, rect);
+@@ -103,19 +108,22 @@
+ 		client_state_t s = n->client->state;
+ 		/* tiled and pseudo-tiled clients */
+ 		if (s == STATE_TILED || s == STATE_PSEUDO_TILED) {
+-			int wg = (gapless_monocle && d->layout == LAYOUT_MONOCLE ? 0 : d->window_gap);
++			bool gapless = (gapless_monocle && d->layout == LAYOUT_MONOCLE);
++			int wgx = (gapless ? 0 : d->window_gap + window_gap_extra_x);
++			int wgy = (gapless ? 0 : d->window_gap + window_gap_extra_y);
+ 			r = rect;
+-			int bleed = wg + 2 * bw;
+-			r.width = (bleed < r.width ? r.width - bleed : 1);
+-			r.height = (bleed < r.height ? r.height - bleed : 1);
++			int bleed_x = wgx + 2 * bw;
++			int bleed_y = wgy + 2 * bw;
++			r.width = (bleed_x < r.width ? r.width - bleed_x : 1);
++			r.height = (bleed_y < r.height ? r.height - bleed_y : 1);
+ 			/* pseudo-tiled clients */
+ 			if (s == STATE_PSEUDO_TILED) {
+ 				xcb_rectangle_t f = n->client->floating_rectangle;
+ 				r.width = MIN(r.width, f.width);
+ 				r.height = MIN(r.height, f.height);
+ 				if (center_pseudo_tiled) {
+-					r.x = rect.x - bw + (rect.width - wg - r.width) / 2;
+-					r.y = rect.y - bw + (rect.height - wg - r.height) / 2;
++					r.x = rect.x - bw + (rect.width - wgx - r.width) / 2;
++					r.y = rect.y - bw + (rect.height - wgy - r.height) / 2;
+ 				}
+ 			}
+ 			n->client->tiled_rectangle = r;
+@@ -2260,10 +2268,10 @@
+ 			return c->tiled_rectangle;
+ 		}
+ 	} else {
+-		int wg = (d == NULL ? 0 : (gapless_monocle && d->layout == LAYOUT_MONOCLE ? 0 : d->window_gap));
++		bool gapless = (d == NULL || (gapless_monocle && d->layout == LAYOUT_MONOCLE));
+ 		xcb_rectangle_t rect = n->rectangle;
+-		rect.width -= wg;
+-		rect.height -= wg;
++		rect.width -= (gapless ? 0 : d->window_gap + window_gap_extra_x);
++		rect.height -= (gapless ? 0 : d->window_gap + window_gap_extra_y);
+ 		return rect;
+ 	}
+ }
+diff -ruN a/src/window.c b/src/window.c
+--- a/src/window.c	2026-10-26 17:55:40.331714658 +0330
++++ b/src/window.c	2026-10-26 17:55:40.336277669 +0330
+@@ -300,12 +300,12 @@
+ 		initialize_presel_feedback(n);
+ 	}
+ 
+-	int gap = gapless_monocle && d->layout == LAYOUT_MONOCLE ? 0 : d->window_gap;
++	bool gapless = (gapless_monocle && d->layout == LAYOUT_MONOCLE);
+ 	presel_t *p = n->presel;
+ 	xcb_rectangle_t rect = n->rectangle;
+ 	rect.x = rect.y = 0;
+-	rect.width -= gap;
+-	rect.height -= gap;
++	rect.width -= (gapless ? 0 : d->window_gap + window_gap_extra_x);
++	rect.height -= (gapless ? 0 : d->window_gap + window_gap_extra_y);
+ 	xcb_rectangle_t presel_rect = rect;
+ 
+ 	switch (p->split_dir) {

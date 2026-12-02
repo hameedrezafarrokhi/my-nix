@@ -19,6 +19,7 @@
    #ruffle                        ##Flash player
    #celluloid                     ##MPV backend (Another)
     mplayer
+    mpc-qt
 
    #bink-player   # player for bink formats
    #cosmic-player # cosmic media player

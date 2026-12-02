@@ -1,0 +1,133 @@
+diff -ruN a/doc/bspwm.1.asciidoc b/doc/bspwm.1.asciidoc
+--- a/doc/bspwm.1.asciidoc
++++ b/doc/bspwm.1.asciidoc
+@@ -469,6 +469,9 @@
+ *-l*, *--layer* below|normal|above::
+ 	Set the stacking layer of the selected window.
+ 
++*--reserve* 'TOP,RIGHT,BOTTOM,LEFT'::
++	Reserve the given amount of pixels (0 to 16384 each) on each side of the selected window, inside its tiling cell, e.g. to make room for a title bar. Only affects tiled and pseudo-tiled windows. Use *0,0,0,0* to remove the reservation.
++
+ *-i*, *--insert-receptacle*::
+ 	Insert a receptacle node at the selected node.
+ 
+diff -ruN a/src/messages.c b/src/messages.c
+--- a/src/messages.c
++++ b/src/messages.c
+@@ -612,6 +612,32 @@
+ 			kill_node(trg.monitor, trg.desktop, trg.node);
+ 			changed = true;
+ 			break;
++		} else if (streq("--reserve", *args)) {
++			num--, args++;
++			if (num < 1) {
++				fail(rsp, "node %s: Not enough arguments.\n", *(args - 1));
++				break;
++			}
++			if (trg.node == NULL || trg.node->client == NULL) {
++				fail(rsp, "");
++				break;
++			}
++			int rt, rr, rb, rl, len = 0;
++			if (sscanf(*args, "%i,%i,%i,%i%n", &rt, &rr, &rb, &rl, &len) != 4 || (*args)[len] != '\0' ||
++			    rt < 0 || rr < 0 || rb < 0 || rl < 0 ||
++			    rt > RESERVE_MAX || rr > RESERVE_MAX || rb > RESERVE_MAX || rl > RESERVE_MAX) {
++				fail(rsp, "node %s: Invalid argument: '%s'.\n", *(args - 1), *args);
++				break;
++			}
++			client_t *rc = trg.node->client;
++			if (rc->reserve_top != rt || rc->reserve_right != rr ||
++			    rc->reserve_bottom != rb || rc->reserve_left != rl) {
++				rc->reserve_top = rt;
++				rc->reserve_right = rr;
++				rc->reserve_bottom = rb;
++				rc->reserve_left = rl;
++				changed = true;
++			}
+ 		} else {
+ 			fail(rsp, "node: Unknown command: '%s'.\n", *args);
+ 			break;
+diff -ruN a/src/query.c b/src/query.c
+--- a/src/query.c
++++ b/src/query.c
+@@ -167,6 +167,10 @@
+ 		fprintf(rsp, "\"className\":\"%s\",", c->class_name);
+ 		fprintf(rsp, "\"instanceName\":\"%s\",", c->instance_name);
+ 		fprintf(rsp, "\"borderWidth\":%u,", c->border_width);
++		fprintf(rsp, "\"reserveTop\":%i,", c->reserve_top);
++		fprintf(rsp, "\"reserveRight\":%i,", c->reserve_right);
++		fprintf(rsp, "\"reserveBottom\":%i,", c->reserve_bottom);
++		fprintf(rsp, "\"reserveLeft\":%i,", c->reserve_left);
+ 		fprintf(rsp, "\"state\":\"%s\",", STATE_STR(c->state));
+ 		fprintf(rsp, "\"lastState\":\"%s\",", STATE_STR(c->last_state));
+ 		fprintf(rsp, "\"layer\":\"%s\",", LAYER_STR(c->layer));
+diff -ruN a/src/restore.c b/src/restore.c
+--- a/src/restore.c
++++ b/src/restore.c
+@@ -455,6 +455,10 @@
+ 			RESTORE_ANY(layer, &c->layer, parse_stack_layer)
+ 			RESTORE_ANY(lastLayer, &c->last_layer, parse_stack_layer)
+ 			RESTORE_UINT(borderWidth, &c->border_width)
++			RESTORE_INT(reserveTop, &c->reserve_top)
++			RESTORE_INT(reserveRight, &c->reserve_right)
++			RESTORE_INT(reserveBottom, &c->reserve_bottom)
++			RESTORE_INT(reserveLeft, &c->reserve_left)
+ 			RESTORE_BOOL(urgent, &c->urgent)
+ 			RESTORE_BOOL(shown, &c->shown)
+ 			} else if (keyeq("tiledRectangle", *t, json)) {
+diff -ruN a/src/tree.c b/src/tree.c
+--- a/src/tree.c
++++ b/src/tree.c
+@@ -88,6 +88,25 @@
+ 			return;
+ 		}
+ 
++		/* Per-window reserved space: shrink this window's cell (not the node's
++		 * rectangle) so e.g. a title bar fits next to it. Values are clamped to
++		 * stay sane, and an axis is ignored if the reserve doesn't fit. */
++		if (IS_TILED(n->client)) {
++			client_t *rc = n->client;
++			int rt = MIN(MAX(rc->reserve_top, 0), RESERVE_MAX);
++			int rr = MIN(MAX(rc->reserve_right, 0), RESERVE_MAX);
++			int rb = MIN(MAX(rc->reserve_bottom, 0), RESERVE_MAX);
++			int rl = MIN(MAX(rc->reserve_left, 0), RESERVE_MAX);
++			if (rl + rr < rect.width) {
++				rect.x += rl;
++				rect.width -= rl + rr;
++			}
++			if (rt + rb < rect.height) {
++				rect.y += rt;
++				rect.height -= rt + rb;
++			}
++		}
++
+ 		unsigned int bw;
+ 		bool the_only_window = !m->prev && !m->next && d->root->client;
+ 		if ((borderless_monocle && d->layout == LAYOUT_MONOCLE && IS_TILED(n->client))
+diff -ruN a/src/tree.h b/src/tree.h
+--- a/src/tree.h
++++ b/src/tree.h
+@@ -27,6 +27,7 @@
+ 
+ #define MIN_WIDTH   32
+ #define MIN_HEIGHT  32
++#define RESERVE_MAX 16384
+ 
+ void arrange(monitor_t *m, desktop_t *d);
+ void apply_layout(monitor_t *m, desktop_t *d, node_t *n, xcb_rectangle_t rect, xcb_rectangle_t root_rect);
+diff -ruN a/src/types.h b/src/types.h
+--- a/src/types.h
++++ b/src/types.h
+@@ -232,6 +232,12 @@
+ 	stack_layer_t last_layer;
+ 	xcb_rectangle_t floating_rectangle;
+ 	xcb_rectangle_t tiled_rectangle;
++	/* Space kept free inside the node's cell on each side of a tiled window
++	 * (e.g. for a title bar). Only applies to tiled/pseudo-tiled windows. */
++	int reserve_top;
++	int reserve_right;
++	int reserve_bottom;
++	int reserve_left;
+ 	honor_size_hints_mode_t honor_size_hints;
+ 	xcb_size_hints_t size_hints;
+ 	icccm_props_t icccm_props;

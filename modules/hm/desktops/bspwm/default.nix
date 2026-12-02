@@ -27,7 +27,13 @@ in
     xsession.windowManager.bspwm = {
 
       enable = true;
-      package = pkgs.bspwm;
+     #package = pkgs.bspwm;
+      package = pkgs.bspwm.overrideAttrs (old: {
+        patches = [
+          ./bspwm-extra-inner-gaps.patch
+          ./bspwm-node-reserve.patch
+        ];
+      });
       alwaysResetDesktops = true;
 
      #monitors = { };

@@ -1,10 +1,11 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, admin, ... }:
 
 { config = lib.mkIf (builtins.elem "bspwm" config.my.window-managers) {
 
   services.xserver.windowManager.bspwm = {
     enable = true;
-    package = pkgs.bspwm;
+   #package = pkgs.bspwm;
+    package = config.home-manager.users.${admin}.xsession.windowManager.bspwm.package;
    #configFile = "${pkgs.bspwm}/share/doc/bspwm/examples/bspwmrc";
     sxhkd = {
       package = pkgs.sxhkd;
