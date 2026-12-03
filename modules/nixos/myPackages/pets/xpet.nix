@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
     owner = "uint23";
     repo = "xpet";
     rev = "master";
-    hash = "sha256-neMfdX9ac3fWciOnt90XzWjfSU2Tf9f1Azuok7QWr3g=";
+    hash = "sha256-fbvc2UZdxiFShHc3nX1STYd4PFDE0kDsOpplJyaFF80=";
   };
 
   nativeBuildInputs = [ pkg-config gnumake ];

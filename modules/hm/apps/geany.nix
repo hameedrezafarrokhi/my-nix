@@ -11,17 +11,17 @@ in
   home.packages = [
    #geany
     pkgs.geany-with-vte
-    geany-plugs
+   #geany-plugs
     pkgs.geany-with-vte
     pkgs.bash-language-server
   ];
 
   xdg.configFile = {
-    geany-plugins = {
-      source = "${geany-plugs}/lib/geany/geany";
-      target = "geany/plugin-packages";
-      recursive = true;
-    };
+   #geany-plugins = {
+   #  source = "${geany-plugs}/lib/geany/geany";
+   #  target = "geany/plugin-packages";
+   #  recursive = true;
+   #};
     geany-conf = {
       target = "geany/geany.conf";
       text = lib.mkBefore ''

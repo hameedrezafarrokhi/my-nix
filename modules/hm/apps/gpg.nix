@@ -68,6 +68,6 @@
    #extraConfig = '' '';
   };
 
-  home.packages = [ pkgs.gcr ];
+  home.packages = [ pkgs.gcr_4 ];
 
 };}

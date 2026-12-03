@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  nim2,
+ #nim_2,
   libx11,
   libxft,
   libxrandr,

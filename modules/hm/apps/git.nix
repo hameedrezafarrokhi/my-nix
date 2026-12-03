@@ -161,7 +161,6 @@ in
       gh-contribs
      #gh-classroom
       gh-screensaver
-      gh-actions-cache
       gh-markdown-preview
       gh-dash
     ];

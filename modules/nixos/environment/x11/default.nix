@@ -135,26 +135,26 @@ in
       };
     };
 
-    security.wrappers.xscreensaver-auth = {
-      setuid = true;
-      owner = "root";
-      group = "root";
-      source = "${pkgs.xscreensaver}/libexec/xscreensaver/xscreensaver-auth";
-    };
-
-    security.wrappers.i3lock-color = {
-      setuid = true;
-      owner = "root";
-      group = "root";
-      source = "${pkgs.i3lock-color}/bin/i3lock-color";
-    };
-
-    security.wrappers.betterlockscreen = {
-      setuid = true;
-      owner = "root";
-      group = "root";
-      source = "${pkgs.betterlockscreen}/bin/betterlockscreen";
-    };
+   #security.wrappers.xscreensaver-auth = {
+   #  setuid = true;
+   #  owner = "root";
+   #  group = "root";
+   #  source = "${pkgs.xscreensaver}/libexec/xscreensaver/xscreensaver-auth";
+   #};
+   #
+   #security.wrappers.i3lock-color = {
+   #  setuid = true;
+   #  owner = "root";
+   #  group = "root";
+   #  source = "${pkgs.i3lock-color}/bin/i3lock-color";
+   #};
+   #
+   #security.wrappers.betterlockscreen = {
+   #  setuid = true;
+   #  owner = "root";
+   #  group = "root";
+   #  source = "${pkgs.betterlockscreen}/bin/betterlockscreen";
+   #};
 
   };
 

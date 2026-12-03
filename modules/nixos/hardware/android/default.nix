@@ -1,4 +1,4 @@
-{ config, pkgs, lib, admin, ... }:
+{ config, pkgs, lib, admin, mypkgs, ... }:
 
 let
 
@@ -65,7 +65,7 @@ in
       pkgs.android-tools
       pkgs.android-file-transfer
       pkgs.go-mtpfs
-      pkgs.mtpfs
+      mypkgs.old-stable.mtpfs  # WARNING REMOVED PACKAGE (depends on the unmaintained fuse2 library)
 
       android-mount
       android-umount

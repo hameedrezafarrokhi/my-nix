@@ -84,8 +84,8 @@ let
   i3BarPos = "top";
   i3BarMode = "dock";
 
-  konsole-theme = "Konsole-catppuccin-${flavor}";
-  konsole-theme-name = "Catppuccin ${flavorC}";
+ #konsole-theme = "Konsole-catppuccin-${flavor}";
+ #konsole-theme-name = "Catppuccin ${flavorC}";
   kate-theme = "Catppuccin ${flavorC}";
   ghostwriter-theme = "hm-theme";
   kate-ui = "Catppuccin ${flavorC} ${accentC}";
@@ -2739,91 +2739,91 @@ in
     };
 
     programs = {
-      konsole = lib.mkIf config.my.kde.konsole.enable {
-        customColorSchemes = {
-          ${konsole-theme} = pkgs.writeTextFile {
-            name = "${konsole-theme}.colorscheme";
-            text = ''
-              [Background]
-              Color=${rgb-alt-Base}
-              [BackgroundFaint]
-              Color=${rgb-alt-Base}
-              [BackgroundIntense]
-              Color=${rgb-alt-Base}
-              [Color0]
-              Color=${rgb-alt-Overlay0}
-              [Color0Faint]
-              Color=${rgb-alt-Overlay0}
-              [Color0Intense]
-              Color=${rgb-alt-Overlay0}
-              [Color1]
-              Color=${rgb-alt-Red}
-              [Color1Faint]
-              Color=${rgb-alt-Red}
-              [Color1Intense]
-              Color=${rgb-alt-Red}
-              [Color2]
-              Color=${rgb-alt-Green}
-              [Color2Faint]
-              Color=${rgb-alt-Green}
-              [Color2Intense]
-              Color=${rgb-alt-Green}
-              [Color3]
-              Color=${rgb-alt-Yellow}
-              [Color3Faint]
-              Color=${rgb-alt-Yellow}
-              [Color3Intense]
-              Color=${rgb-alt-Yellow}
-              [Color4]
-              Color=${rgb-alt-Blue}
-              [Color4Faint]
-              Color=${rgb-alt-Blue}
-              [Color4Intense]
-              Color=${rgb-alt-Blue}
-              [Color5]
-              Color=${rgb-alt-Mauve}
-              [Color5Faint]
-              Color=${rgb-alt-Mauve}
-              [Color5Intense]
-              Color=${rgb-alt-Mauve}
-              [Color6]
-              Color=${rgb-alt-Sky}
-              [Color6Faint]
-              Color=${rgb-alt-Sky}
-              [Color6Intense]
-              Color=${rgb-alt-Sky}
-              [Color7]
-              Color=${rgb-alt-Text}
-              [Color7Faint]
-              Color=${rgb-alt-Text}
-              [Color7Intense]
-              Color=${rgb-alt-Text}
-              [Foreground]
-              Color=${rgb-alt-Text}
-              [ForegroundFaint]
-              Color=${rgb-alt-Text}
-              [ForegroundIntense]
-              Color=${rgb-alt-Text}
-              [General]
-              Blur=false
-              ColorRandomization=false
-              Description=${konsole-theme-name}
-              Opacity=1
-              Wallpaper=
-            '';
-          };
-        };
-        ui.colorScheme = konsole-theme;
-        profiles = {
-          ${config.home.username} = {
-            colorScheme = konsole-theme;
-            font = {
-              name = MonoAlt;
-              size = MonoSizePlasma;
-            };
-          };
-        };
-      };
+     #konsole = lib.mkIf config.my.kde.konsole.enable {
+     #  customColorSchemes = {
+     #    ${konsole-theme} = pkgs.writeTextFile {
+     #      name = "${konsole-theme}.colorscheme";
+     #      text = ''
+     #        [Background]
+     #        Color=${rgb-alt-Base}
+     #        [BackgroundFaint]
+     #        Color=${rgb-alt-Base}
+     #        [BackgroundIntense]
+     #        Color=${rgb-alt-Base}
+     #        [Color0]
+     #        Color=${rgb-alt-Overlay0}
+     #        [Color0Faint]
+     #        Color=${rgb-alt-Overlay0}
+     #        [Color0Intense]
+     #        Color=${rgb-alt-Overlay0}
+     #        [Color1]
+     #        Color=${rgb-alt-Red}
+     #        [Color1Faint]
+     #        Color=${rgb-alt-Red}
+     #        [Color1Intense]
+     #        Color=${rgb-alt-Red}
+     #        [Color2]
+     #        Color=${rgb-alt-Green}
+     #        [Color2Faint]
+     #        Color=${rgb-alt-Green}
+     #        [Color2Intense]
+     #        Color=${rgb-alt-Green}
+     #        [Color3]
+     #        Color=${rgb-alt-Yellow}
+     #        [Color3Faint]
+     #        Color=${rgb-alt-Yellow}
+     #        [Color3Intense]
+     #        Color=${rgb-alt-Yellow}
+     #        [Color4]
+     #        Color=${rgb-alt-Blue}
+     #        [Color4Faint]
+     #        Color=${rgb-alt-Blue}
+     #        [Color4Intense]
+     #        Color=${rgb-alt-Blue}
+     #        [Color5]
+     #        Color=${rgb-alt-Mauve}
+     #        [Color5Faint]
+     #        Color=${rgb-alt-Mauve}
+     #        [Color5Intense]
+     #        Color=${rgb-alt-Mauve}
+     #        [Color6]
+     #        Color=${rgb-alt-Sky}
+     #        [Color6Faint]
+     #        Color=${rgb-alt-Sky}
+     #        [Color6Intense]
+     #        Color=${rgb-alt-Sky}
+     #        [Color7]
+     #        Color=${rgb-alt-Text}
+     #        [Color7Faint]
+     #        Color=${rgb-alt-Text}
+     #        [Color7Intense]
+     #        Color=${rgb-alt-Text}
+     #        [Foreground]
+     #        Color=${rgb-alt-Text}
+     #        [ForegroundFaint]
+     #        Color=${rgb-alt-Text}
+     #        [ForegroundIntense]
+     #        Color=${rgb-alt-Text}
+     #        [General]
+     #        Blur=false
+     #        ColorRandomization=false
+     #        Description=${konsole-theme-name}
+     #        Opacity=1
+     #        Wallpaper=
+     #      '';
+     #    };
+     #  };
+     #  ui.colorScheme = konsole-theme;
+     #  profiles = {
+     #    ${config.home.username} = {
+     #      colorScheme = konsole-theme;
+     #      font = {
+     #        name = MonoAlt;
+     #        size = MonoSizePlasma;
+     #      };
+     #    };
+     #  };
+     #};
       kate = lib.mkIf config.my.kde.kate.enable {
         enable = true;
         editor = {

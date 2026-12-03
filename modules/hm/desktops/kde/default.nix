@@ -16,7 +16,7 @@ in
       default = null;
     };
     kate.enable = lib.mkEnableOption "kate";
-    konsole.enable = lib.mkEnableOption "konsole";
+   #konsole.enable = lib.mkEnableOption "konsole";
     elisa.enable = lib.mkEnableOption "elisa";
     ghostwriter.enable = lib.mkEnableOption "ghostwriter";
     okular.enable = lib.mkEnableOption "okular";
@@ -31,7 +31,7 @@ in
     ./appletrc/red/default.nix
 
     ./kate.nix
-    ./konsole.nix
+   #./konsole.nix
     ./elisa.nix
     ./ghostwriter.nix
     ./okular.nix

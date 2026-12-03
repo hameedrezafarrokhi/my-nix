@@ -94,9 +94,12 @@
       nvidia.acceptLicense=true;
       allowBroken=true;
       permittedInsecurePackages=[
-        "electron-36.9.5"
+       #"electron-36.9.5"
        #"pulsar-1.130.1"
       ];
+      problems.handlers = {
+        "gtk+".broken = "warn"; # or "ignore"
+      };
     };
     myPKGS =  system: {
        #master = import inputs.master     {system=system;config=pkgsConf;};

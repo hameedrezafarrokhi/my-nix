@@ -25,7 +25,7 @@
   home.packages = [
     pkgs.vit
     pkgs.tasknc
-    pkgs.taskopen
+   #pkgs.taskopen
     pkgs.taskwarrior-tui
     pkgs.tasksh
    #pkgs.taskchampion-sync-server # for taskwarrior3

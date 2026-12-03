@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
     owner = "rabfulton";
     repo = "TrayMD";
     rev = "master";
-    hash = "sha256-FDwV0hnWMFj87dj+RC9bKJsBO2pWUi0xqtuaLRwFb28=";
+    hash = "sha256-7eKx2G2xn9nFk6SvNJZx84We4Mtd+2RCsKTjXsK/RdU=";
   };
 
   nativeBuildInputs = [ pkg-config gcc ];

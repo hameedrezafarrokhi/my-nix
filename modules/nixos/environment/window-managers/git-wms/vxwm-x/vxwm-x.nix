@@ -44,7 +44,7 @@
 }:
 
 stdenv.mkDerivation rec {
-  pname = "vxwm";
+  pname = "vxwm-x";
   version = "2020-10-21";
 
   src = fetchFromGitea {
@@ -135,6 +135,6 @@ stdenv.mkDerivation rec {
     license = licenses.mit;
     maintainers = with maintainers; [ meee ];
     platforms = platforms.all;
-    mainProgram = "vxwm";
+    mainProgram = "vxwm-x";
   };
 }

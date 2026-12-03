@@ -32,7 +32,7 @@ in
        "hadlock" "wtftw" "minyaty" "hsdwm" "calavera" "oxwm-r"
        "sswm" "gar" "unknowwm" "kopiwm" "critwm" "ferriswm"
        "karuiwm" "cupidwm" "devwm" "glitch" "heawm" "octopus"
-       "gowm" "pointblank" "vxwm" "torba" "scrotwm" "cocowm"
+       "gowm" "pointblank" "vxwm-x" "torba" "scrotwm" "cocowm"
        "mxswm" "crubwm" "voxwm" "sweetwm" "page" "cluless"
        "rustile" "poorwm" "neowm" "ltwm" "dael" "derpy-wm"
        "troodon" "miawm" "irwm" "customwm" "ttwm" "2am-qwm"
@@ -131,7 +131,7 @@ in
     ./ragnarwm.nix
     ./notion.nix
     ./pekwm.nix
-    ./sawfish.nix
+   #./sawfish.nix
     ./mlvwm.nix
     ./fvwm2.nix
     ./fvwm3.nix
@@ -150,7 +150,7 @@ in
     ./evilwm.nix
     ./lwm.nix
     ./wmfs.nix
-    ./afterstep.nix
+   #./afterstep.nix
     ./nimdow.nix
     ./shod.nix
     ./smallwm.nix
@@ -234,7 +234,7 @@ in
     ./git-wms/octopus
     ./git-wms/gowm
     ./git-wms/pointblank
-    ./git-wms/vxwm
+    ./git-wms/vxwm-x
     ./git-wms/torba
     ./git-wms/scrotwm
     ./git-wms/cocowm

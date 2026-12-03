@@ -20,7 +20,7 @@ in
   boot = {
    #kernelPackages = lib.mkForce pkgs.linuxPackages_6_12;
    #kernelPackages = lib.mkForce pkgs.linuxPackages_6_18;
-   #kernelPackages = lib.mkForce pkgs.linuxPackages_7_0;
+    kernelPackages = lib.mkForce pkgs.linuxPackages_7_3;
    #extraModulePackages = [ config.hardware.nvidia.package.bin ];  # DOES NOTHING
     kernelModules = [   # HANDLED BY NIXOS AND NVIDIA OPTIONS
    #  "nvidia"

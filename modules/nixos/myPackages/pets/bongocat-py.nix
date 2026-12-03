@@ -18,7 +18,7 @@
 , SDL2_ttf
 
 , libxkbcommon
-, fuse2
+#, fuse2
 }:
 
 let
@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
     SDL2_ttf
 
     libxkbcommon
-    fuse2
+   #fuse2
   ];
 
   dontConfigure = true;

@@ -54,7 +54,7 @@
     pkgs.unzip                         ##ZIP protocol
     pkgs.file                          ##file utility like mime type finder
 
-    pkgs.smartsynchronize
+   #pkgs.smartsynchronize # WARNING 26.11 build fail
     pkgs.mucommander
     pkgs.gnome-commander
     pkgs.doublecmd

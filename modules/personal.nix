@@ -109,7 +109,7 @@
 
         # Dynamic
       "awesome" "leftwm" "dk" "wmderland"
-      "sawfish" "jwm" "spectrwm" "pekwm" "oxwm"
+      "jwm" "spectrwm" "pekwm" "oxwm"
      #"xmonad" "ragnarwm" "exwm"
      #"titus-wm" "drew-wm" "dwm" "chadwm"
 
@@ -122,15 +122,17 @@
 
       # NEW
        "tinywm" "2bwm" "windowchef" "evilwm" "lwm" "wmfs"
-       "afterstep" "nimdow" "shod" "smallwm" "katriawm" "wmii"
+       "shod" "smallwm" "katriawm" "wmii" "nimdow"
        "hackedbox" "mwm" "cwm" "stumpwm" "clfswm"
+
+      #"sawfish" "afterstep" # WARNING REMOVED / PACKAGE UNMAINATED / PACKAGE YOURSELF
 
 
       # Git-Wms
 
         # Dynamic
-      "vxwm" "hana"
-     #"ragnar" "suswm" "chibiwm" "custard" "monsterwm" "monsterwm-xcb" "moody"
+      "vxwm-x"
+     #"hana" "ragnar" "suswm" "chibiwm" "custard" "monsterwm" "monsterwm-xcb" "moody"
      #"catwm-og" "catwm-djmasde" "catwm-ahmadinne" "sara" "dminiwm" "eowm"
      #"meow" "meowwm" "sexywm" "mmwm" "coma" "philoswm" "devoidwm" "calavera"
      #"frankenwm" "howm" "matchbox" "zwm-c" "zwm" "zwm-zig" "wingo" "worm" "pwm"
@@ -410,7 +412,7 @@
             plasma.enable = true;
             appletrc = null;
             kate.enable = true;
-            konsole.enable = true;
+           #konsole.enable = true;
             elisa.enable = false;
             ghostwriter.enable = true;
             okular.enable = true;

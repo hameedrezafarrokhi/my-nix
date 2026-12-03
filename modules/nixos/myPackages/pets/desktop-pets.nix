@@ -18,7 +18,7 @@
 , SDL2_ttf
 
 , libxkbcommon
-, fuse2
+#, fuse2
 , wmctrl
 , libappindicator-gtk3
 , gtk3
@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
     SDL2_ttf
 
     libxkbcommon
-    fuse2
+   #fuse2
     wmctrl
     libappindicator-gtk3
     gtk3

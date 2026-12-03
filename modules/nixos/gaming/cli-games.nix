@@ -37,7 +37,7 @@
     pkgs.cl-wordle
 
    #mypkgs.stable.xsnow
-    pkgs.zsnow
+   #pkgs.zsnow
 
     (pkgs.writeShellScriptBin "ttetris" ''${config.my.default.terminal} --name tetris --class tetris sh -c 'tetris' '')
     (pkgs.writeShellScriptBin "tcbonsai" ''${config.my.default.terminal} --name cbonsai --class cbonsai sh -c 'cbonsai -li' '')

@@ -162,7 +162,7 @@ in
     pkgs.rofi-rbw
 
     pkgs.todofi-sh
-    pkgs.clerk
+   #pkgs.clerk # WARNING REMOVED PACKAGE (archived upstream)
 
     pkgs.bzmenu
     pkgs.iwmenu
@@ -177,41 +177,41 @@ in
     pkgs.ddgr
 
     # themes
-    (pkgs.callPackage ./themes/newmanls.nix { })
-    (pkgs.callPackage ./themes/murzchnvok.nix { })
+   #(pkgs.callPackage ./themes/newmanls.nix { })
+   #(pkgs.callPackage ./themes/murzchnvok.nix { })
 
     # apps
-    (pkgs.callPackage ./apps/rofi-desktop.nix { })
-    (pkgs.callPackage ./apps/rofication.nix { })
-    (pkgs.callPackage ./apps/rofi-ftw.nix { })
-    (pkgs.callPackage ./apps/menu-calc.nix { })
-    (pkgs.callPackage ./apps/rofi-udiskie.nix { })
-    (pkgs.callPackage ./apps/rofi-search.nix { })
-    (pkgs.callPackage ./apps/rofi-commands.nix { })
-    (pkgs.callPackage ./apps/rofi-ytx.nix { })
-    (pkgs.callPackage ./apps/rofi-cliphist.nix { })
-    (pkgs.callPackage ./apps/rofi-copyq.nix { })
-    (pkgs.callPackage ./apps/rofi-extended.nix { })
-    (pkgs.callPackage ./apps/rofi-mixer.nix { })
-    (pkgs.callPackage ./apps/rofi-nix-run.nix { })
-    (pkgs.callPackage ./apps/rofi-nix.nix { })
+   #(pkgs.callPackage ./apps/rofi-desktop.nix { })
+   #(pkgs.callPackage ./apps/rofication.nix { })
+   #(pkgs.callPackage ./apps/rofi-ftw.nix { })
+   #(pkgs.callPackage ./apps/menu-calc.nix { })
+   #(pkgs.callPackage ./apps/rofi-udiskie.nix { })
+   #(pkgs.callPackage ./apps/rofi-search.nix { })
+   #(pkgs.callPackage ./apps/rofi-commands.nix { })
+   #(pkgs.callPackage ./apps/rofi-ytx.nix { })
+   #(pkgs.callPackage ./apps/rofi-cliphist.nix { })
+   #(pkgs.callPackage ./apps/rofi-copyq.nix { })
+   #(pkgs.callPackage ./apps/rofi-extended.nix { })
+   #(pkgs.callPackage ./apps/rofi-mixer.nix { })
+   #(pkgs.callPackage ./apps/rofi-nix-run.nix { })
+   #(pkgs.callPackage ./apps/rofi-nix.nix { })
    #(pkgs.callPackage ./apps/rofi-clip.nix { })    # needs appmenu gtk
-    (pkgs.callPackage ./apps/rofi-fontawesome.nix { })
+   #(pkgs.callPackage ./apps/rofi-fontawesome.nix { })
    #(pkgs.callPackage ./apps/rofi-chrome-switch.nix { })
-    (pkgs.callPackage ./apps/rofi-powerblur.nix { })
+   #(pkgs.callPackage ./apps/rofi-powerblur.nix { })
    #(pkgs.callPackage ./apps/mounch.nix { })
    #(pkgs.callPackage ./apps/marcador.nix { })
-    (pkgs.callPackage ./apps/marcador-bin.nix { })
-    (pkgs.callPackage ./apps/rofi-shell.nix {
-      bg = "#24273a";
-      fg = "#cad3f5";
-      bgAlt = "#1e2030";
-    })
+   #(pkgs.callPackage ./apps/marcador-bin.nix { })
+   #(pkgs.callPackage ./apps/rofi-shell.nix {
+   #  bg = "#24273a";
+   #  fg = "#cad3f5";
+   #  bgAlt = "#1e2030";
+   #})
 
-    (pkgs.callPackage ./apps/xdisplayinfo.nix { })
+   #(pkgs.callPackage ./apps/xdisplayinfo.nix { })
 
     # modules
-    (pkgs.callPackage ./modules/python-rofi.nix { })
+   #(pkgs.callPackage ./modules/python-rofi.nix { })
 
   ];
 
@@ -237,8 +237,8 @@ in
       rofi-calc
       rofi-bluetooth
       rofi-blezz
-      rofi-pass-wayland
-      rofi-pass
+     #rofi-pass-wayland # WARNING REMOVED PACKAGE  (unmaintained upstream)
+     #rofi-pass         # WARNING REMOVED PACKAGE (unmaintained upstream)
       rofi-obsidian
      #rofi-rbw-x11
      #rofi-rbw-wayland
@@ -246,9 +246,9 @@ in
       rofi-pulse-select
 
     ]
-    ++ [(pkgs.callPackage ../../../nixos/myPackages/rofi-blocks.nix { })]
+   #++ [(pkgs.callPackage ../../../nixos/myPackages/rofi-blocks.nix { })]
    #++ [(pkgs.callPackage ./apps/rofi-chrome-switch.nix { })]
-    ++ [(pkgs.callPackage ./apps/rofi-nix-run.nix { })]
+   #++ [(pkgs.callPackage ./apps/rofi-nix-run.nix { })]
     ;
 
     modes = [

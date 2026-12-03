@@ -4,8 +4,8 @@ with lib;
 
 let
 
-  cfg = config.services.xserver.windowManager.vxwm;
-  vxwm = pkgs.callPackage ./vxwm.nix {
+  cfg = config.services.xserver.windowManager.vxwm-x;
+  vxwm-x = pkgs.callPackage ./vxwm-x.nix {
     conf = ''
 #pragma once
 
@@ -391,8 +391,8 @@ in
 {
 
   options = {
-    services.xserver.windowManager.vxwm = {
-      enable = mkEnableOption "vxwm";
+    services.xserver.windowManager.vxwm-x = {
+      enable = mkEnableOption "vxwm-x";
       extraSessionCommands = mkOption {
         default = "";
         type = types.lines;
@@ -400,31 +400,31 @@ in
           Shell commands executed just before vxwm is started.
         '';
       };
-      package = mkPackageOption pkgs "vxwm" {
+      package = mkPackageOption pkgs "vxwm-x" {
         example = '' '';
       };
     };
   };
 
-  config = lib.mkIf (builtins.elem "vxwm" config.my.window-managers) {
+  config = lib.mkIf (builtins.elem "vxwm-x" config.my.window-managers) {
 
     services.xserver.windowManager.session = singleton {
-      name = "vxwm";
+      name = "vxwm-x";
       start = ''
         export _JAVA_AWT_WM_NONREPARENTING=1
         xsetroot -cursor_name left_ptr &
         ${cfg.extraSessionCommands}
-        ${vxwm}/bin/vxwm &
+        ${vxwm-x}/bin/vxwm &
         waitPID=$!
       '';
     };
 
     environment.systemPackages = [ cfg.package ];
 
-    services.xserver.windowManager.vxwm = {
+    services.xserver.windowManager.vxwm-x = {
       enable = true;
       extraSessionCommands = '' '';
-      package = vxwm;
+      package = vxwm-x;
     };
 
   };

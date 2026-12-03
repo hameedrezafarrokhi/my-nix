@@ -9,7 +9,7 @@
   boot = {
     consoleLogLevel = 1; # default is 4; anything lower would be displayed
     initrd = {
-      verbose = false;
+     #verbose = false;
       allowMissingModules = true;
     };
 

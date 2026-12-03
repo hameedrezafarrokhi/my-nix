@@ -77,7 +77,7 @@ in
 
         dejavu_fonts hack-font font-awesome bront_fonts
 
-        ir-standard-fonts vazir-fonts vazir-code-font
+        ir-standard-fonts vazirmatn vazir-code-font
         nika-fonts behdad-fonts shabnam-fonts samim-fonts sahel-fonts
         parastoo-fonts nahid-fonts gandom-fonts
 
