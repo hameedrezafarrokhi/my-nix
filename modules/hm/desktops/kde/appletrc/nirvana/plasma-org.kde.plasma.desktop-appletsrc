@@ -251,7 +251,7 @@ length=160
 activityId=
 formfactor=0
 immutability=1
-lastScreen=-1
+lastScreen=0
 location=0
 plugin=org.kde.plasma.systemtray
 popupHeight=432
@@ -342,6 +342,10 @@ plugin=org.kde.plasma.networkmanagement
 [Containments][527][Applets][538][Applets][555][Configuration][General]
 currentDetailsTab=details
 
+[Containments][527][Applets][538][Applets][556]
+immutability=1
+plugin=org.kde.plasma.dwellclicker
+
 [Containments][527][Applets][538][Applets][575]
 immutability=1
 plugin=org.kde.plasma.battery
@@ -351,10 +355,10 @@ DialogHeight=540
 DialogWidth=720
 
 [Containments][527][Applets][538][General]
-extraItems=org.kde.plasma.notifications,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.clipboard,org.kde.plasma.cameraindicator,org.kde.kdeconnect,org.kde.plasma.brightness,org.kde.plasma.battery,org.kde.plasma.weather,org.kde.plasma.networkmanagement,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.mediacontroller,org.kde.kscreen,org.kde.plasma.volume
+extraItems=org.kde.plasma.notifications,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.clipboard,org.kde.plasma.cameraindicator,org.kde.kdeconnect,org.kde.plasma.brightness,org.kde.plasma.battery,org.kde.plasma.weather,org.kde.plasma.networkmanagement,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.mediacontroller,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.dwellclicker
 hiddenItems=Yakuake,blueman,org.kde.merkuro.contact.applet
 iconSpacing=1
-knownItems=org.kde.plasma.notifications,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.clipboard,org.kde.plasma.cameraindicator,org.kde.kdeconnect,org.kde.plasma.brightness,org.kde.plasma.battery,org.kde.plasma.weather,org.kde.plasma.networkmanagement,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.mediacontroller,org.kde.kscreen,org.kde.plasma.volume
+knownItems=org.kde.plasma.notifications,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.clipboard,org.kde.plasma.cameraindicator,org.kde.kdeconnect,org.kde.plasma.brightness,org.kde.plasma.battery,org.kde.plasma.weather,org.kde.plasma.networkmanagement,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.mediacontroller,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.dwellclicker
 
 [Containments][527][Applets][550]
 immutability=1
@@ -456,5 +460,5 @@ wallpaperplugin=org.kde.image
 positions={"1363x767":[]}
 
 [ScreenMapping]
-itemsOnDisabledScreens=
-screenMapping=desktop:/testing,0,86330a09-a727-4026-90f9-209056b51473,desktop:/hello.sh,0,86330a09-a727-4026-90f9-209056b51473,desktop:/1231232,0,86330a09-a727-4026-90f9-209056b51473,desktop:/2 - Copy.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/2 - Copy - Copy - Copy.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/2.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/hello,0,86330a09-a727-4026-90f9-209056b51473,desktop:/1.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/2 - Copy - Copy.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/3col-n.txt,0,86330a09-a727-4026-90f9-209056b51473
+itemsOnDisabledScreens=0,86330a09-a727-4026-90f9-209056b51473,10,desktop:/1.txt,desktop:/2 - Copy.txt,desktop:/1231232,desktop:/hello,desktop:/3col-n.txt,desktop:/2 - Copy - Copy.txt,desktop:/2 - Copy - Copy - Copy.txt,desktop:/hello.sh,desktop:/testing,desktop:/2.txt
+screenMapping=desktop:/hello.sh,0,86330a09-a727-4026-90f9-209056b51473,desktop:/1231232,0,86330a09-a727-4026-90f9-209056b51473,desktop:/2 - Copy - Copy.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/1.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/2.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/2 - Copy.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/testing,0,86330a09-a727-4026-90f9-209056b51473,desktop:/3col-n.txt,0,86330a09-a727-4026-90f9-209056b51473,desktop:/hello,0,86330a09-a727-4026-90f9-209056b51473,desktop:/2 - Copy - Copy - Copy.txt,0,86330a09-a727-4026-90f9-209056b51473
