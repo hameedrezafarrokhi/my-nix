@@ -249,7 +249,7 @@
 
    #gtklock-playerctl-module
 
-   #proton-cli  # WARNING TODO add after update
+    proton-cli
 
     (keepass.override { plugins = [
       keepass-diff
