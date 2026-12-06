@@ -8,11 +8,20 @@ let
       exit 0
     fi
     notify-send "Andriod Device" "Mounting at ~/Andriod"
-    pkill go-mtpfs
-    fusermount -u ~/Android
+
+    # go-mtpfs method
+    #pkill go-mtpfs
+    #fusermount3 -u ~/Android
+    #mkdir -p ~/Android
+    #go-mtpfs -android ~/Android/ &
+
+    # mtp-mount method
+    pkill mtp-mount
+    fusermount3 -u ~/Android
     mkdir -p ~/Android
-    go-mtpfs -android ~/Android/ &
-    sleep 2
+    mtp-mount ~/Android/
+
+    sleep 3
     [ -e ~/Android/"Internal shared storage" ] && notify-send "Andriod Device" "Mounted"
   '';
 
@@ -22,10 +31,20 @@ let
       exit 0
     fi
     notify-send "Andriod Device" "Unmounting from ~/Andriod"
-    pkill go-mtpfs
-    fusermount -u ~/Android
+
+    #pkill go-mtpfs
+    pkill mtp-mount
+
+    fusermount3 -u ~/Android
+    mkdir -p ~/Android
+
+
     [ ! -e ~/Android/"Internal shared storage" ] && notify-send "Andriod Device" "Unmounted"
   '';
+
+ #fusermount = pkgs.writeShellScriptBin "fusermount" ''
+ #  ${pkgs.u-root-cmds}/bin/fusermount "$@"
+ #'';
 
 in
 
@@ -64,11 +83,14 @@ in
       pkgs.qtscrcpy
       pkgs.android-tools
       pkgs.android-file-transfer
-      pkgs.go-mtpfs
-      mypkgs.old-stable.mtpfs  # WARNING REMOVED PACKAGE (depends on the unmaintained fuse2 library)
+     #pkgs.go-mtpfs
+     #mypkgs.old-stable.mtpfs  # WARNING REMOVED PACKAGE (depends on the unmaintained fuse2 library)
+      pkgs.mtp-mount
 
       android-mount
       android-umount
+     #pkgs.u-root-cmds # has "fusermount" command that has been removed and go-mtpfs needs it in /bin/fusermount
+     #fusermount
 
     ];
 

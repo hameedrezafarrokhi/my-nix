@@ -540,7 +540,7 @@ super + ctrl + Return
 
 # Audio/Pavucontrol
 super + v
-      {bspc rule -a \* -o state=floating sticky=off layer=above rectangle=720x360+320+60 && pavucontrol}
+     {bspc rule -a \* -o state=floating sticky=off layer=above rectangle=720x360+320+60 && pwvucontrol}; # {bspc rule -a \* -o state=floating sticky=off layer=above rectangle=720x360+320+60 && pavucontrol}
 
 # Scratchpad Terminal
 super + ctrl + space

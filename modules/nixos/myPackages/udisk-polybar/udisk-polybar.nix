@@ -14,7 +14,7 @@
   udev,
   keyutils,
   systemd,
-  mtpfs,
+ #mtpfs,
   gvfs,
   conf ? null,
 }:
@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
     udev
     keyutils
     systemd
-    mtpfs
+   #mtpfs
     gvfs
   ];
 

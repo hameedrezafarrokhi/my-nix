@@ -6,7 +6,8 @@
 
   (utils.removePackagesByName ( with pkgs; [
 
-    brave                         ##Chromium spin
+   #brave                         ##Chromium spin
+    brave-search-cli
    #firefox                       ##Its just Firefox
    #firefox-esr                   ##Firefox LTS version
     firefoxpwa                    ##Firefox WebApps
@@ -32,11 +33,11 @@
 
 
 
-    uget                          ##Not bad DL manager
-    kdePackages.kget              ##KDE DL manager
+   #uget                          ##Not bad DL manager
+   #kdePackages.kget              ##KDE DL manager
    #persepolis                    ##Another DL manager
 
-    kdePackages.ktorrent          ##Torrent (KDE)
+   #kdePackages.ktorrent          ##Torrent (KDE)
    #deluge-gtk                    ##Torrent
    #deluge                        ##Torrent (CLI)
    #transmission_4-qt6            ##Torrent for Cinnamon
@@ -64,7 +65,10 @@
       package = pkgs.firefox;
       languagePacks = [ "en-US" "fa" ];
       nativeMessagingHosts = {
-        packages = [ pkgs.uget-integrator pkgs.ff2mpv ];
+        packages = [
+         #pkgs.uget-integrator
+          pkgs.ff2mpv
+        ];
        #ugetIntegrator = true;
        #tridactyl = true;
        #passff = true;
@@ -85,11 +89,24 @@
      #policies = { };
     };
 
-    chromium = {
+    # WARNING , Only Use Either "Chromium" or "Brave" (Only One Of Them At Once, Both Togheter Will Causes Conflicts)
+
+    brave = {
       enable = true;
-      enablePlasmaBrowserIntegration = true;
-      plasmaBrowserIntegrationPackage = lib.mkForce pkgs.kdePackages.plasma-browser-integration;
+      package = pkgs.brave-origin; # pkgs.brave
+     #extensions = [ ];
+      policies = {
+        BraveRewardsDisabled = false;
+        MetricsReportingEnabled = false;
+        SyncDisabled = true;
+      };
     };
+
+   #chromium = {
+   #  enable = true;
+   #  enablePlasmaBrowserIntegration = true;
+   #  plasmaBrowserIntegrationPackage = lib.mkForce pkgs.kdePackages.plasma-browser-integration;
+   #};
 
    #ladybird.enable = true;
 

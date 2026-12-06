@@ -13,6 +13,8 @@
       show_banner = false;
     };
 
+    loadSessionVariables = true;
+
    #shellAliases = { };
 
    #configDir = ;

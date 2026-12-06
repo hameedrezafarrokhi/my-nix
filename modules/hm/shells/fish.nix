@@ -11,7 +11,7 @@
     enable = true;
     generateCompletions = false;
     package = pkgs.fish;
-    preferAbbrs = true;
+    preferAbbrs = false;
 
     plugins = [ ];
 
@@ -37,6 +37,8 @@
       end
 
       bind \cF 'commandline -i "zi"; commandline -f execute'
+
+      #functions --copy cd __cd_wrapper
 
     '';
 
@@ -74,11 +76,25 @@
 
       ftext = ''grep -iIHrn --color=always "$argv[1]" . | less -r'';
 
+     #cd = ''if count $argv > /dev/null
+     #        builtin cd $argv[1]; and ls
+     #      else
+     #        builtin cd ~; and ls
+     #      end'';
+
       cd = ''if count $argv > /dev/null
-              builtin cd "$argv"; and ls
+              builtin cd $argv; and ls
             else
               builtin cd ~; and ls
             end'';
+
+
+     #ls-on-cd = {
+     #  onVariable = "PWD";
+     #  body = ''
+     #    ls
+     #  '';
+     #};
 
       extract-me = ''
           for archive in $argv

@@ -8,6 +8,7 @@
     enableBashIntegration = true;
     enableFishIntegration = true;
     enableZshIntegration = true;
+    historyWidget.command = "";
    #defaultCommand = "fd --type f";
    #defaultOptions = [ ];
    #fileWidgetCommand = "fd --type f";

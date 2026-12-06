@@ -2,20 +2,23 @@
 
   inputs = {
 
+  # input release atentions: nixpkgs, home-manager, catppuccin, stylix
+
   # NIXPKGS
-         nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+         nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 #         master.url = "github:NixOS/nixpkgs/master";
-        unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-          stable.url = "github:NixOS/nixpkgs/nixos-26.11";
-      old-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
-          _25-11.url = "github:NixOS/nixpkgs/nixos-25.11";
+        unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+          stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+#     old-stable.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+#         _26-05.url = "github:NixOS/nixpkgs/nixos-26.05";
+#         _25-11.url = "github:NixOS/nixpkgs/nixos-25.11";
 #         _25-05.url = "github:NixOS/nixpkgs/nixos-25.05";
 #       fallback.url = "github:NixOS/nixpkgs/a82ccc39b39b621151d6732718e3e250109076fa";
 
   # NIX_COMMUNITY
                disko = { url = "github:nix-community/disko/latest";
                                 inputs.nixpkgs.follows = "nixpkgs"; };
-        home-manager = { url = "github:nix-community/home-manager";
+        home-manager = { url = "github:nix-community/home-manager/release-26.11";
                                 inputs.nixpkgs.follows = "nixpkgs"; };
       plasma-manager = { url = "github:nix-community/plasma-manager";
                                 inputs.nixpkgs.follows = "nixpkgs";
@@ -39,8 +42,9 @@
 #                               inputs.nixpkgs.follows = "nixpkgs";
 #                               inputs.home-manager.follows = "home-manager"; };
 
-          catppuccin = { url = "github:catppuccin/nix";};
-              stylix = { url = "github:danth/stylix";
+          catppuccin = { url = "github:catppuccin/nix/release-26.11";
+                                inputs.nixpkgs.follows = "nixpkgs"; };
+              stylix = { url = "github:danth/stylix/release-26.11";
                                 inputs.nixpkgs.follows = "nixpkgs"; };
 
 #    caelestia-shell = { url = "github:caelestia-dots/shell";
@@ -74,8 +78,9 @@
                                 inputs.nixpkgs.follows = "nixpkgs"; };
          app-manager = { url = "github:kem-a/AppManager";
                                 inputs.nixpkgs.follows = "nixpkgs"; };
+          ytm-player = { url = "github:peternaame-boop/ytm-player";
+                                inputs.nixpkgs.follows = "nixpkgs"; };
            nix-alien = { url = "github:thiagokokada/nix-alien"; };
-          ytm-player = { url = "github:peternaame-boop/ytm-player"; };
 
   # My_Stuff
               assets = { url = "github:hameedrezafarrokhi/assets";
@@ -98,15 +103,16 @@
        #"pulsar-1.130.1"
       ];
       problems.handlers = {
-        "gtk+".broken = "warn"; # or "ignore"
+        "gtk+".broken = "ignore"; # "warn" or "ignore"
       };
     };
     myPKGS =  system: {
        #master = import inputs.master     {system=system;config=pkgsConf;};
       unstable = import inputs.unstable   {system=system;config=pkgsConf;};
         stable = import inputs.stable     {system=system;config=pkgsConf;};
-    old-stable = import inputs.old-stable {system=system;config=pkgsConf;};
-        _25-11 = import inputs."_25-11"   {system=system;config=pkgsConf;};
+#   old-stable = import inputs.old-stable {system=system;config=pkgsConf;};
+#       _26-05 = import inputs."_26-05"   {system=system;config=pkgsConf;};
+#       _25-11 = import inputs."_25-11"   {system=system;config=pkgsConf;};
 #       _25-05 = import inputs."_25-05"   {system=system;config=pkgsConf;};
 #     fallback = import inputs.fallback   {system=system;config=pkgsConf;};
     };

@@ -61,6 +61,8 @@
    #gnome-weather                 ##Gnome weather
    #gnome-maps                    ##Gnome maps
 
+   #dux-calendar
+
    #mousam                        ##Persian Weather
    #kdePackages.kweather          ##KDE weather
 
@@ -293,9 +295,9 @@
     mypkgs.stable.ulauncher
     mypkgs.stable.flashfocus
    #mypkgs.stable.CuboCore.coretime
-    mypkgs.old-stable.simple-mtpfs # WARNING REMOVED PACKAGE (unmaintained upstream)
-    mypkgs.old-stable.keeweb # WARNING REMOVED PACKAGE (unmaintained upstream)
-    mypkgs.old-stable.gnome-secrets # WARNING 26.11 build fail
+   #mypkgs.old-stable.simple-mtpfs # WARNING REMOVED PACKAGE (unmaintained upstream)
+   #mypkgs.old-stable.keeweb # WARNING REMOVED PACKAGE (unmaintained upstream)
+    mypkgs.unstable.gnome-secrets # WARNING 26.11 build fail
 
     (pkgs.writeShellScriptBin "color-image" ''
       ffmpeg -f lavfi -i color=c=#$1:s=1920x1080:d=1 -frames:v 1 $1.png
@@ -321,12 +323,19 @@
     ++ [(pkgs.callPackage ../myPackages/kdeconnect-polybar/kdeconnect-polybar.nix { })]
     ++ [(pkgs.callPackage ../myPackages/udisk-polybar/udisk-polybar.nix {
           #jmtpfs = pkgs.callPackage ../myPackages/jmtpfs.nix { };
-           mtpfs = mypkgs.old-stable.mtpfs;  # WARNING REMOVED PACKAGE (depends on the unmaintained fuse2 library)
+          #mtpfs = mypkgs.old-stable.mtpfs;  # WARNING REMOVED PACKAGE (depends on the unmaintained fuse2 library)
        })]
-    ++ [(mypkgs.old-stable.callPackage ../myPackages/jmtpfs.nix { })]
+   #++ [(mypkgs.old-stable.callPackage ../myPackages/jmtpfs.nix { })]
     ++ [(pkgs.callPackage ../myPackages/bspi/bspi.nix { })]
     ++ [(pkgs.callPackage ../myPackages/dunst-notif-center/default.nix { })]
 
+    ++ [(pkgs.callPackage ../myPackages/misterdownloadmanager.nix { })]
+
+    ++ [(pkgs.callPackage ../myPackages/light.nix { })]
+    ++ [(pkgs.callPackage ../myPackages/xwinmosaic.nix { })]
+    ++ [(pkgs.callPackage ../myPackages/nitrogen.nix {
+           gtkmm2 = pkgs.callPackage ../myPackages/gtkmm2.nix { };
+    })]
 
    #++ [(pkgs.callPackage ../myPackages/2d-supermario.nix { })] # doesnt work
    #++ [(pkgs.callPackage ../myPackages/minesweeper.nix { })]

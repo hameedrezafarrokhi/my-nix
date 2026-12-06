@@ -1,7 +1,9 @@
 { lib
 , stdenv
 , pkg-config
-, xorg
+, libX11
+, libXext
+, libXinerama
 , imlib2
 , libGL
 , glEnabled ? true
@@ -47,9 +49,9 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
-    xorg.libX11
-    xorg.libXext
-    xorg.libXinerama
+    libX11
+    libXext
+    libXinerama
     imlib2
   ] ++ lib.optionals glEnabled [ libGL ];
 

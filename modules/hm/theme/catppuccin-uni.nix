@@ -841,6 +841,7 @@ let
           case "$classname" in
             firefox) color="${Orange}" ;;
             Brave-browser) color="${Orange}" ;;
+            Brave-origin) color="${Orange}" ;;
             spotify) color="${Green}" ;;
             vlc) color="${Orange}" ;;
             heroic) color="${Blue}" ;;
@@ -870,6 +871,7 @@ let
             ".protonvpn-app-wrapped") color="${Mauve}" ;;
             eyedropper) color="${Mauve}" ;;
             pavucontrol) color="${Yellow}" ;;
+            pwvucontrol) color="${Yellow}" ;;
             tetris) color="${Peach}" ;;
             kitty-picker) color="${Red}" ;;
             systemctltui) color="${Red}" ;;
@@ -1041,7 +1043,7 @@ let
     	    Yazi			yazi
       Browser
     	    Firefox			firefox
-    	    Brave			brave
+    	    Brave			brave-origin || brave
     	    Qute			qutebrowser
       Tools
     	    Ruler			kruler
@@ -1167,8 +1169,9 @@ let
   pavu-menu = pkgs.writeShellScriptBin "pavu-menu" ''
     if pgrep pavucontrol > /dev/null; then
       pkill pavucontrol
+      pkill pwvucontrol
     else
-      pavucontrol &
+      pwvucontrol || pavucontrol &
     fi
   '';
   blue-menu = pkgs.writeShellScriptBin "blue-menu" ''
@@ -2694,7 +2697,7 @@ in
       "apps/volctl" = {
         allow-extra-volume = true;
         auto-close = true;
-        mixer-command = "pavucontrol";
+        mixer-command = "pwvucontrol";
         mouse-wheel-step = 5;
         osd-enabled = false;
         osd-timeout = 0000;
@@ -3132,7 +3135,9 @@ in
         #themes = {};
       };
       rofi = lib.mkIf config.programs.rofi.enable {
-        font = MonoRofi;
+        settings = {
+          font = MonoRofi;
+        };
         theme = {
           "@theme" = "${config.my.theme}";
           "@import" = "${config.my.theme}-color";
@@ -7127,7 +7132,7 @@ in
         vsync = true;
         xrender-sync = true;
         xrender-sync-fence = true;
-        root-pixmap-shader = "${config.xdg.configHome}/picom/tint_background.glsl";
+        #root-pixmap-shader = "${config.xdg.configHome}/picom/tint_background.glsl";
 
         blur: {
           method = "dual_kawase";
@@ -7140,10 +7145,10 @@ in
 
         rules: (
         	{
-        	      #match = "class_g != 'Polybar'";
-        		shader = {
-        		 path = "${config.xdg.configHome}/picom/tint.glsl";
-        		};
+        	      ##match = "class_g != 'Polybar'";
+        		#shader = {
+        		# path = "${config.xdg.configHome}/picom/tint.glsl";
+        		#};
         	},
         	#{
         	#      match = "!focused"
@@ -7160,7 +7165,7 @@ in
         		opacity-override = false;
         	},
         	{
-        	      match = "focused || group_focused || class_g = 'dunst' || class_g = 'herbbsp' || class_g = 'Dunst' || class_g = 'firefox' || class_g = 'chromium' || class_g = 'brave-browser' || class_g = 'Polybar' || class_g *= 'Brave-browser' || class_g = 'brave' || class_g = 'Brave' || class_name *= 'Dunst' || class_name *= 'dunst' || class_g = 'mpv' || class_g = 'mpv' && !focused || class_g = 'mpvk' || name = 'mpv' || name = 'mpvk' || window_id = '0x5600002' || class_g = 'Xwinwrap' || class_g = 'xwinwrap' || name = 'Xwinwrap' || name = 'xwinwrap' || (class_g *= 'xwin' || name *= 'xwin')"
+        	      match = "focused || group_focused || class_g = 'dunst' || class_g = 'herbbsp' || class_g = 'Dunst' || class_g = 'firefox' || class_g = 'chromium' || class_g = 'brave-browser' || class_g = 'brave-origin' || class_g = 'Polybar' || class_g *= 'Brave-browser' || class_g *= 'Brave-origin' || class_g = 'brave' || class_g = 'Brave' || class_name *= 'Dunst' || class_name *= 'dunst' || class_g = 'mpv' || class_g = 'mpv' && !focused || class_g = 'mpvk' || name = 'mpv' || name = 'mpvk' || window_id = '0x5600002' || class_g = 'Xwinwrap' || class_g = 'xwinwrap' || name = 'Xwinwrap' || name = 'xwinwrap' || (class_g *= 'xwin' || name *= 'xwin')"
         		opacity = 1.0;
         		opacity-override = false;
         	},
@@ -7453,7 +7458,7 @@ in
         		)
         	},
         	{
-        		match = "class_g = 'bluetuith' || class_g = 'pavucontrol' || class_g = 'Vboard.py' || class_g = 'baobab'";
+        		match = "class_g = 'bluetuith' || class_g = 'pavucontrol' ||  class_g = 'pwvucontrol' || class_g = 'Vboard.py' || class_g = 'baobab'";
         		animations = (
         		{
         			triggers = ["close", "hide"];
@@ -9365,7 +9370,7 @@ in
         [Options]
         use_default_source=true
         source_name=alsa_input.platform-snd_aloop.0.analog-stereo
-        mixer=pavucontrol
+        mixer=pwvucontrol
         volume_increment=3
         show_notifications=true
       '';
@@ -9377,6 +9382,7 @@ in
         scratchpad = ${Green}
         scratchpad-ext = ${Green}
         brave-browser = ${Orange}
+        brave-origin = ${Orange}
         firefox = ${Orange}
         #kate = ${Rosewater}
         #dolphin = ${Peach}

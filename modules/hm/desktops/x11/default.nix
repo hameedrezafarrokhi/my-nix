@@ -880,7 +880,7 @@ in
     home.packages = [
       pkgs.picom
       pkgs.feh
-      mypkgs.old-stable.nitrogen # WARNING REMOVED PACKAGE (gtk2 dep)
+     #mypkgs.old-stable.nitrogen # WARNING REMOVED PACKAGE (gtk2 dep)
       pkgs.xsetroot
       pkgs.hsetroot
       pkgs.xrefresh
@@ -906,7 +906,7 @@ in
       pkgs.gxmessage
       pkgs.herbe
       pkgs.alttab
-      mypkgs.old-stable.xwinmosaic  # WARNING REMOVED PACKAGE (gtk2 dep)
+     #mypkgs.old-stable.xwinmosaic  # WARNING REMOVED PACKAGE (gtk2 dep)
       pkgs.libvibrant
       pkgs.gummy
       pkgs.xidlehook

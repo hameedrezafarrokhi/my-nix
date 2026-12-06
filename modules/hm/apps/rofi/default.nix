@@ -251,41 +251,46 @@ in
    #++ [(pkgs.callPackage ./apps/rofi-nix-run.nix { })]
     ;
 
-    modes = [
-      "drun"
-     #"run"
-     #"emoji"
-     #"ssh"
-     #"window"
-     #"windowcd"
-     #"combi"
-     #"keys"
-     #"filebrowser"
-     #"calc"
-     #"top"
-     #"blezz"
-     #"games"
-     #"nerdy"
-     #"file-browser-extended"
-     #"recursivebrowser"
-     #{
-     #  name = "top";
-     #  path = lib.getExe pkgs.rofi-top;
-     #}
-    ];
-    cycle = true;
-    terminal = "${lib.getExe pkgs.${config.my.default.terminal}}";
+    settings = {
 
-    location = "center"; # "bottom", "bottom-left", "bottom-right", "center", "left", "right", "top", "top-left" ....
-   #yoffset = 0;
-   #xoffset = 0;
+      modes = [
+        "drun"
+       #"run"
+       #"emoji"
+       #"ssh"
+       #"window"
+       #"windowcd"
+       #"combi"
+       #"keys"
+       #"filebrowser"
+       #"calc"
+       #"top"
+       #"blezz"
+       #"games"
+       #"nerdy"
+       #"file-browser-extended"
+       #"recursivebrowser"
+       #{
+       #  name = "top";
+       #  path = lib.getExe pkgs.rofi-top;
+       #}
+      ];
 
-   #pass = {
-   #  stores = ;
-   #  package = ;
-   #  extraConfig = ;
-   #  enable = ;
-   #};
+      location = 0; # "bottom", "bottom-left", "bottom-right", "center", "left", "right", "top", "top-left" ....
+     #yoffset = 0;
+     #xoffset = 0;
+
+     #pass = {
+     #  stores = ;
+     #  package = ;
+     #  extraConfig = ;
+     #  enable = ;
+     #};
+
+      cycle = true;
+      terminal = "${lib.getExe pkgs.${config.my.default.terminal}}";
+
+    };
 
    #configPath = ;
    #extraConfig = '' '';

@@ -9,8 +9,10 @@
    #libreoffice-qt6-fresh         ##Office (qt/kde unwrapped)
    #libreoffice-fresh             ##Office (rolling)
    #libreoffice                   ##Office (stable)          # lots of overrides
-    libreoffice-still             ##Office (stable Another)
+    libreoffice-stable            ##Office (stable Another)
+
     onlyoffice-desktopeditors     ##Office only!
+
    #wpsoffice
 
    #evince                        ##PDF (Gnome)

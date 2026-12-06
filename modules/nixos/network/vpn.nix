@@ -2,9 +2,9 @@
 
 let
 
-  proton-vpn-old = pkgs.writeShellScriptBin "proton-vpn-old" ''
-    ${mypkgs."_25-11".protonvpn-gui}/bin/protonvpn-app
-  '';
+ #proton-vpn-old = pkgs.writeShellScriptBin "proton-vpn-old" ''
+ #  ${mypkgs."_25-11".protonvpn-gui}/bin/protonvpn-app
+ #'';
 
 in
 
@@ -36,7 +36,7 @@ in
    #pkgs.gpauth
 
 
-    proton-vpn-old
+   #proton-vpn-old
    #mypkgs.stable.proton-vpn                 ##Official proton gui
     pkgs.proton-vpn
     pkgs.proton-vpn-cli                      ##Official pronton cli

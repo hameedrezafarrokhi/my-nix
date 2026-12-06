@@ -12,6 +12,7 @@
      #jamesdsp                      ##Audio effect for Pipewire (Unstable Bad)
 
       pavucontrol                   ##Pulseaudio control
+      pwvucontrol
      #jamesdsp-pulse                ##Audio effect for Pulseaudio
 
   ] ) config.my.software.audio-control.exclude)

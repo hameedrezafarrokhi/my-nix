@@ -47,6 +47,7 @@ in
     keyrings.enable = lib.mkEnableOption "keyrings";
     kitty.enable = lib.mkEnableOption "kitty";
     lf.enable = lib.mkEnableOption "lf";
+    libreoffice.enable = lib.mkEnableOption "libreoffice";
     ludusavi.enable = lib.mkEnableOption "ludusavi";
     lutris.enable = lib.mkEnableOption "lutris";
     mangohud.enable = lib.mkEnableOption "mangohud";
@@ -125,6 +126,7 @@ in
       ./keyrings.nix
       ./kitty.nix
       ./lf.nix
+      ./libreoffice.nix
       ./ludusavi.nix
       ./lutris.nix
       ./mangohud.nix

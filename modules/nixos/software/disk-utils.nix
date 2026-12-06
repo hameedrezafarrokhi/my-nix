@@ -22,6 +22,8 @@ config = lib.mkIf (config.my.software.disk-utils.enable) {
    #ventoy-full-qt
    #ventoy-full-gtk
 
+    ncdu                          ##CLI Storage Tree Visualization
+
   ] ) config.my.software.disk-utils.exclude)
 
    ++

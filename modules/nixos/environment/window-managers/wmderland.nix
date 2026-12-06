@@ -23,16 +23,17 @@ in
       default = [
         pkgs.rofi
         pkgs.dunst
-        mypkgs."_25-11".light
+       #mypkgs."_25-11".light
         pkgs.hsetroot
         pkgs.feh
         pkgs.rxvt-unicode
       ];
+
+      #mypkgs."_25-11".light
       defaultText = literalExpression ''
         [
           pkgs.rofi
           pkgs.dunst
-          mypkgs."_25-11".light
           pkgs.hsetroot
           pkgs.feh
           pkgs.rxvt-unicode

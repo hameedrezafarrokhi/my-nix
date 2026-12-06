@@ -82,7 +82,7 @@
 
       # Misc
      #"retroarch"
-      "cde"
+     #"cde"
 
     ];
     default-gnome-based-de = "gnome";
@@ -93,7 +93,7 @@
         # Tiling
      #"hyprland"
      #"niri"
-      "qtile"
+     #"qtile"
      #"dwl" "mango"
      #"sway" "river"
 
@@ -104,26 +104,27 @@
       # X11
 
         # Manual
-      "notion" "i3" "ratpoison" "hypr" "herbstluftwm"
+     #"notion" "i3" "ratpoison" "hypr" "herbstluftwm"
       "bspwm"
 
         # Dynamic
-      "awesome" "leftwm" "dk" "wmderland"
-      "jwm" "spectrwm" "pekwm" "oxwm"
+     #"awesome" "leftwm" "dk" "wmderland"
+     #"jwm" "spectrwm" "pekwm" "oxwm"
      #"xmonad" "ragnarwm" "exwm"
      #"titus-wm" "drew-wm" "dwm" "chadwm"
 
         # Floating
-      "openbox" "icewm" "fluxbox" "twm"
-      "windowlab" "windowmaker" "berry"
-      "fvwm3" "mlvwm"
+      "openbox" "icewm" "fluxbox"
+     #"windowlab" "windowmaker" "berry"
+     #"fvwm3" "mlvwm" "twm"
      #"fvwm2"
      #"e16"
 
       # NEW
-       "tinywm" "2bwm" "windowchef" "evilwm" "lwm" "wmfs"
-       "shod" "smallwm" "katriawm" "wmii" "nimdow"
-       "hackedbox" "mwm" "cwm" "stumpwm" "clfswm"
+      #"tinywm" "2bwm" "windowchef" "evilwm" "lwm" "wmfs"
+      #"shod" "smallwm" "katriawm" "wmii"
+      #"hackedbox" "mwm" "cwm" "stumpwm" "clfswm"
+      #"nimdow"
 
       #"sawfish" "afterstep" # WARNING REMOVED / PACKAGE UNMAINATED / PACKAGE YOURSELF
 
@@ -131,7 +132,7 @@
       # Git-Wms
 
         # Dynamic
-      "vxwm-x"
+     #"vxwm-x"
      #"hana" "ragnar" "suswm" "chibiwm" "custard" "monsterwm" "monsterwm-xcb" "moody"
      #"catwm-og" "catwm-djmasde" "catwm-ahmadinne" "sara" "dminiwm" "eowm"
      #"meow" "meowwm" "sexywm" "mmwm" "coma" "philoswm" "devoidwm" "calavera"
@@ -500,6 +501,7 @@
             keyrings.enable = true;
             kitty.enable = true;
             lf.enable = true;
+            libreoffice.enable = true;
             ludusavi.enable = false;
             lutris.enable = true;
             mangohud.enable = true;
@@ -559,9 +561,9 @@
             file-manager = "HiFile";
             file-alt = "hifile";
 
-            browser = "brave-browser";
-            browser-alt-name = "brave";
-            browser-package = pkgs.brave;
+            browser = "brave-origin";
+            browser-alt-name = "brave-origin";
+            browser-package = pkgs.brave-origin;
 
            #image-viewer = "org.kde.gwenview";
            #image-alt = "gwenview";
@@ -631,7 +633,7 @@
 
             browser = "brave-browser";
             browser-alt-name = "brave";
-            browser-package = pkgs.brave;
+            browser-package = pkgs.brave-origin;
 
            #image-viewer = "org.kde.gwenview";
            #image-alt = "gwenview";

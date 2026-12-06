@@ -9,9 +9,12 @@
     pkgs.kdePackages.dolphin
     pkgs.kdePackages.dolphin-plugins
 
-    pkgs.hifile
+    mypkgs.unstable.hifile
+   #pkgs.hifile
 
     pkgs.worker
+
+   #pkgs.dux-file
 
    #pkgs.spacedrive
 
@@ -95,9 +98,9 @@
       ];
     };
 
-    dsearch = {
+    dux-search = {
       enable = true;
-      package = pkgs.dsearch;
+      package = pkgs.dux-search;
       systemd = {
         enable = true;
         target = "default.target";

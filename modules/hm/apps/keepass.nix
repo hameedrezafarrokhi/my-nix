@@ -26,6 +26,11 @@
 
     };
 
+    brave-origin.nativeMessagingHosts = [ config.programs.keepassxc.package ];
+    brave.nativeMessagingHosts = [ config.programs.keepassxc.package ];
+    firefox.nativeMessagingHosts = [ config.programs.keepassxc.package ];
+    chromium.nativeMessagingHosts = [ config.programs.keepassxc.package ];
+
    #git-credential-keepassxc = {
    #  enable = true;
    #

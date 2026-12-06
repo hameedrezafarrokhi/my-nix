@@ -4,7 +4,7 @@
 
   services.xserver.windowManager.nimdow = {
     enable = true;
-    package = mypkgs.old-stable.nimdow;
+   #package = mypkgs.old-stable.nimdow;
   };
 
 };}

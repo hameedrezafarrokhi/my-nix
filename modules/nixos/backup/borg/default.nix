@@ -25,10 +25,13 @@ in
 
     ];
 
-    services.borgmatic.enable = true;
-    services.borgmatic.settings.source_directories = config.home-manager.users.${admin}.programs.borgmatic.backups.nix.location.sourceDirectories;
-    services.borgmatic.settings.repositories = config.home-manager.users.${admin}.programs.borgmatic.backups.nix.location.repositories;
-
+    services.borgmatic = {
+      enable = true;
+      settings = {
+        source_directories = config.home-manager.users.${admin}.programs.borgmatic.backups.nix.settings.source_directories;
+        repositories = config.home-manager.users.${admin}.programs.borgmatic.backups.nix.settings.repositories;
+      };
+    };
 
   # services.borgmatic.configurations = {
   #     # List of source directories to backup.

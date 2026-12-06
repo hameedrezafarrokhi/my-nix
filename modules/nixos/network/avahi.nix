@@ -5,36 +5,39 @@
   services.avahi = {
     enable = true;
     package = pkgs.avahi;
-    hostName = config.networking.hostName;
-   #domainName = "local";
-   #browseDomains = [ ];
 
     openFirewall = true;
     wideArea = false;
-    reflector = false;
-    allowPointToPoint = false;
 
-    ipv6 = config.networking.enableIPv6;
-    ipv4 = true;
-
-    publish = {
-      enable = false;
-      domain = false;
-      addresses = false;
-      workstation = false;
-      userServices = false;
-      hinfo = false;
+    settings = {
+      publish = {
+        disable-publishing = true;
+        disable-user-service-publishing = true;
+        publish-domain = false;
+        publish-workstation = false;
+        publish-hinfo = false;
+        publish-addresses = false;
+      };
+      reflector = {
+        enable-reflector = false;
+      };
+      server = {
+        allow-point-to-point = false;
+        use-ipv6 = config.networking.enableIPv6;
+        use-ipv4 = true;
+        host-name = config.networking.hostName;
+       #domain-name = "local";
+       #browseDomains = [ ];
+       #cache-entries-max = [ "https" "http" ];
+       #allow-interfaces = null;
+       #deny-interfaces = null;
+      };
     };
 
    #nssmdns4 = false;
    #nssmdns6 = false;
-
-   #cacheEntriesMax = null;
    #extraServiceFiles = { };
-   #allowInterfaces = null;
-   #denyInterfaces = null;
    #extraConfig = '' '';
-
 
   };
 

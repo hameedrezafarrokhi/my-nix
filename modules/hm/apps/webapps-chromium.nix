@@ -226,6 +226,7 @@ in
       lib.elem config.my.default.browser-alt-name [
 
         "brave"
+        "brave-origin"
         "ungoogled-chromium"
         "chromium"
         "google-chrome"

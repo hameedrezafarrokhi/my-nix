@@ -151,9 +151,9 @@ let
     pw-play $HOME/.local/share/desktop-sounds/focus &
     if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
       pkill herbvolume
-      herbvolume 'Vol' && pavucontrol
+      herbvolume 'Vol' && pwvucontrol || pavucontrol
     else
-      herbvolume 'Vol' && pavucontrol
+      herbvolume 'Vol' && pwvucontrol || pavucontrol
     fi
   '';
 
@@ -162,9 +162,9 @@ let
     pw-play $HOME/.local/share/desktop-sounds/focus &
     if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
       pkill herbvolume
-      herbvolume 'Vol' && pavucontrol
+      herbvolume 'Vol' && pwvucontrol || pavucontrol
     else
-      herbvolume 'Vol' && pavucontrol
+      herbvolume 'Vol' && pwvucontrol || pavucontrol
     fi
   '';
 
@@ -175,16 +175,16 @@ let
     if [[ $MUTE_GET == "true" ]]; then
       if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
         pkill herbvolume
-        herbvolume 'Vol' && pavucontrol
+        herbvolume 'Vol' && pwvucontrol || pavucontrol
       else
-        herbvolume 'Vol' && pavucontrol
+        herbvolume 'Vol' && pwvucontrol || pavucontrol
       fi
     else
       if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
         pkill herbvolume
-        herbvolume 'Mut' && pavucontrol
+        herbvolume 'Mut' && pwvucontrol || pavucontrol
       else
-        herbvolume 'Mut' && pavucontrol
+        herbvolume 'Mut' && pwvucontrol || pavucontrol
       fi
     fi
   '';
@@ -522,6 +522,8 @@ in
                       remap:
                             b:
                               launch: [ "brave" ]
+                            o:
+                              launch: [ "brave-origin" ]
                             f:
                               launch: [ "firefox" ]
                             q:
@@ -646,9 +648,9 @@ in
             Super-Shift-Ctrl-z:
               remap:
                     r:
-                      launch: [ "reboot" ]
+                      launch: [ "systemctl", "reboot" ]
                     p:
-                      launch: [ "shutdown", "now" ]
+                      launch: [ "systemctl", "poweroff" ]
                     w:
                       launch: [ "wayland-logout" ]
                     e:

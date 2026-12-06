@@ -6,28 +6,26 @@
     enable = true;
     package = pkgs.borgmatic;
     backups = {
-      nix = {
-        location = {
-          sourceDirectories = [
+      nix.settings = {
+        source_directories = [
 
-           #"/etc/nixos"
-           #"~/nixos"
-           #"/data/data/com.termux.nix/files/home/nixos"
+         #"/etc/nixos"
+         #"~/nixos"
+         #"/data/data/com.termux.nix/files/home/nixos"
 
-           #"${nix-path}"
-           #"${nix-path-alt}"
-            "${config.home.homeDirectory}/nixos"
-            "${config.home.homeDirectory}/.local/share/fish"
-            "${config.home.homeDirectory}/Documents/bookmarks"
+         #"${nix-path}"
+         #"${nix-path-alt}"
+          "${config.home.homeDirectory}/nixos"
+          "${config.home.homeDirectory}/.local/share/fish"
+          "${config.home.homeDirectory}/Documents/bookmarks"
 
-          ];
-          repositories = [
-             {
-               label = "nix";
-               path = "ssh://yewk4an5@yewk4an5.repo.borgbase.com/./repo";
-             }
-	    ];
-        };
+        ];
+        repositories = [
+           {
+             label = "nix";
+             path = "ssh://yewk4an5@yewk4an5.repo.borgbase.com/./repo";
+           }
+	  ];
       };
     };
   };
