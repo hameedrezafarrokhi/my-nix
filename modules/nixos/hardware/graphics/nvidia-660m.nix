@@ -230,6 +230,19 @@ in
       enable = false;
       package = pkgs.lact;
     };
+
+   #cardwired
+   #  enable = true;
+   #  package = pkgs.cardwire;
+   #  settings = {
+   #    external_display_auto_switch = ;
+   #    experimental_nvidia_block = ;
+   #    battery_auto_switch_mode = ;
+   #    battery_auto_switch = ;
+   #    auto_apply_gpu_state = ;
+   #  };
+   #};
+
    #ollama = {
    #  acceleration = false;
    #};
@@ -288,6 +301,12 @@ in
      #ANV_DEBUG = "";
     };
   };
+
+ #programs.moonlight-qt = {
+ #  enable = true;
+ #  package = pkgs.moonlight-qt;
+ #  capSysNice = true;
+ #};
 
   # NVIDIA issue after systemd v256; laptops freeze after sleep, randomly!
   systemd.services = {

@@ -152,19 +152,97 @@
 
   ];
 
-  boot.plymouth = {
+  boot = {
+    plymouth = {
+      enable = true;
+     #package = pkgs.plymouth.override {
+     #            systemd = config.boot.initrd.systemd.package;
+     #          };
+      themePackages = lib.mkForce [ plymouth-package ];
+      theme = lib.mkForce plymouth-theme;
+      logo = lib.mkForce plymouth-logo;
+     #font = lib.mkForce plymouth-font;
+     #tpm2-totp = {
+     #  enable = false;
+     #  package = pkgs.tpm2-totp-"with"-plymouth;
+     #};
+    };
+  };
+
+  services.bootvine = {
     enable = true;
-   #package = pkgs.plymouth.override {
-   #            systemd = config.boot.initrd.systemd.package;
-   #          };
-    themePackages = lib.mkForce [ plymouth-package ];
-    theme = lib.mkForce plymouth-theme;
-    logo = lib.mkForce plymouth-logo;
-   #font = lib.mkForce plymouth-font;
-   #tpm2-totp = {
-   #  enable = false;
-   #  package = pkgs.tpm2-totp-"with"-plymouth;
-   #};
+    package = pkgs.bootvine;
+    settings = {
+      colors.header = {
+        origin = "white";
+        separators = "dark-gray";
+        total-time = "white";
+      };
+      colors.stages = {
+        branches = "dark-gray";
+        finished-label = "gray";
+        finished-time = "green";
+        unit-count = "gray";
+        failed-count = "light-red";
+        current = "white";
+      };
+      colors.tree = {
+        branches = "dark-gray";
+        columns = "dark-gray";
+        target = "cyan";
+        current-stage = "yellow";
+        reached-stage = "green";
+        running-unit = "white";
+        running-marker = "yellow";
+        waiting-unit = "gray";
+        finished-unit = "dark-gray";
+        finished-marker = "green";
+        failed-unit = "light-red";
+        overflow = "gray";
+      };
+      colors.timeline = {
+        rule = "dark-gray";
+        title = "gray";
+        axis = "dark-gray";
+        milestone = "green";
+        finished = "green";
+        finished-label = "gray";
+        failed = "light-red";
+        queued-bar = "gray";
+        running = "yellow";
+        running-label = "white";
+      };
+      colors.failures = {
+        rule = "dark-gray";
+        title = "light-red";
+        unit = "light-red";
+        reason = "white";
+        log = "gray";
+        overflow = "dark-gray";
+      };
+      colors.footer = {
+        rule = "dark-gray";
+        done = "green";
+        running = "yellow";
+        waiting = "gray";
+        failed = "light-red";
+        no-failures = "gray";
+      };
+      colors.password = {
+        frame = "yellow";
+        message = "white";
+        hint = "dark-gray";
+        checking = "gray";
+        rejected = "light-red";
+        backdrop = "dark-gray";
+      };
+      timing = {
+        keep-finished-units-for = "2s";
+        hide-runs-shorter-than = "1s";
+        keep-final-frame-for = "1s";
+        wait-for-display-manager = "10s";
+      };
+    };
   };
 
   services.displayManager = {

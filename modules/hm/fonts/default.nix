@@ -10,13 +10,11 @@ in
 
   options.my.fonts.enable =  lib.mkEnableOption "fonts";
 
-  config = lib.mkIf cfg.enable {
+  options.my.fonts.packages =  lib.mkOption {
 
-    home.packages = with pkgs; [
+    type = lib.types.listOf lib.types.package;
 
-        emojipick
-        emoji-picker
-        bemoji
+    default = with pkgs; [
 
         junction-font
 
@@ -60,6 +58,20 @@ in
         nerd-fonts.go-mono nerd-fonts.iosevka nerd-fonts.monofur nerd-fonts.profont nerd-fonts.monoid
         nerd-fonts.ubuntu nerd-fonts.hurmit nerd-fonts.lekton nerd-fonts.lilex nerd-fonts.agave
         nerd-fonts.tinos nerd-fonts.arimo nerd-fonts._3270 nerd-fonts.hack nerd-fonts.noto nerd-fonts."m+"
+
+    ];
+
+  };
+
+  config = lib.mkIf cfg.enable {
+
+    home.packages = config.my.fonts.packages ++
+
+    [
+
+      pkgs.emojipick
+      pkgs.emoji-picker
+      pkgs.bemoji
 
     ]
 

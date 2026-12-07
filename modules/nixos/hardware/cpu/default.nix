@@ -20,7 +20,7 @@ in
     thermald.enable = lib.mkEnableOption "enable thermald thermal protection";
 
     opt = lib.mkOption {
-       type = lib.types.nullOr (lib.types.enum [ "power-profiles-daemon" "tlp" "cpupower-gui" "powertop" "auto-cpufreq" ]);
+       type = lib.types.nullOr (lib.types.enum [ "power-profiles-daemon" "tlp" "cpupower-gui" "powertop" "auto-cpufreq" "watt" ]);
        default = null;
     };
 
@@ -33,6 +33,8 @@ in
     ./scx.nix
     ./thermald.nix
     ./opt/power-profiles-daemon.nix
+    ./opt/watt.nix
+    ./opt/intel-lpmd.nix
 
   ];
 

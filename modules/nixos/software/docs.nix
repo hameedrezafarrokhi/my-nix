@@ -11,7 +11,7 @@
    #libreoffice                   ##Office (stable)          # lots of overrides
     libreoffice-stable            ##Office (stable Another)
 
-    onlyoffice-desktopeditors     ##Office only!
+   #onlyoffice-desktopeditors     ##Office only!
 
    #wpsoffice
 

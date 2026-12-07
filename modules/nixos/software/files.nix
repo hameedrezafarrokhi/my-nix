@@ -107,6 +107,17 @@
       };
     };
 
+    dux-files = {
+      enable = false;
+      package = pkgs.dux-files;
+      portal.enable = true;
+      systemd = {
+        enable = true;
+        target = "graphical-session.target";
+        restartIfChanged = true;
+      };
+    };
+
     nautilus-open-any-terminal = {
       enable = false;
       terminal = config.my.default.terminal;

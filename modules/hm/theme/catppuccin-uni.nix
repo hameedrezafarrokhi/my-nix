@@ -201,7 +201,8 @@ let
   cmatrix = "blue";
 
   heroic-theme = "nord-dark";
-  onlyoffice-theme = "theme-${scheme}";
+ #onlyoffice-theme = "theme-${scheme}";
+  onlyoffice-theme = "theme-contrast-dark";
   audacity-theme = "${scheme}";
 
   MonoSpace = "Comic Mono";
@@ -2290,6 +2291,23 @@ in
           sansSerif = lib.mkForce [ Sans ];
           emoji = lib.mkForce [ Emoji ];
         };
+
+        subpixelRendering = "rgb"; # null or one of "none", "rgb", "bgr", "vertical-rgb", "vertical-bgr"
+        hinting = "medium"; # null or one of "none", "slight", "medium", "full"
+        antialiasing = true;
+
+       #configFile = {
+       #  "<name>" = {
+       #    text
+       #    target
+       #    source
+       #    settings
+       #    priority
+       #    label
+       #    enable
+       #  };
+       #};
+
       };
     };
 
@@ -6580,7 +6598,15 @@ in
         colorTheme = taskwarrior-theme;
       };
 
-      #btop.settings = { color_theme = "catppuccin_${flavor}.theme"; };
+      onlyoffice = {
+        settings = {
+          titlebar = "custom";
+          UITheme = onlyoffice-theme;
+        };
+      };
+
+     #btop.settings = { color_theme = "catppuccin_${flavor}.theme"; };
+
     };
 
     #my.poly-height = "18";
@@ -10596,11 +10622,11 @@ disable_in_fullscreen = true
           ${pkgs.jq}/bin/jq '.theme = "${heroic-theme}" | .contentFontFamily = "${Sans}" | .actionsFontFamily = "${Sans}"' $HOME/.config/heroic/store/config.json > heroic-tmp.json && mv -f heroic-tmp.json $HOME/.config/heroic/store/config.json
         fi
       '';
-      onlyoffice-theme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        if [ -f "$HOME/.config/onlyoffice/DesktopEditors.conf" ]; then
-          ${pkgs.gnused}/bin/sed -i 's/^UITheme=.*/UITheme=${onlyoffice-theme}/' $HOME/.config/onlyoffice/DesktopEditors.conf
-        fi
-      '';
+     #onlyoffice-theme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+     #  if [ -f "$HOME/.config/onlyoffice/DesktopEditors.conf" ]; then
+     #    ${pkgs.gnused}/bin/sed -i 's/^UITheme=.*/UITheme=${onlyoffice-theme}/' $HOME/.config/onlyoffice/DesktopEditors.conf
+     #  fi
+     #'';
       audacity-theme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         if [ -f "$HOME/.config/audacity/audacity.cfg" ]; then
           ${pkgs.gnused}/bin/sed -i 's/^Theme=.*/Theme=${audacity-theme}/' $HOME/.config/audacity/audacity.cfg

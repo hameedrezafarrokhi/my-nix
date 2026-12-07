@@ -1346,6 +1346,17 @@ struct animation animations[] = {
      #package = pkgs.jdk;
     };
 
+    dux-calendar = {
+      enable = false;
+      package = pkgs.dux-calendar;
+      quickshell.package = pkgs.quickshell;
+      systemd = {
+        enable = true;
+        target = "graphical-session.target";
+        restartIfChanged = true;
+      };
+    };
+
   };
 
 };}

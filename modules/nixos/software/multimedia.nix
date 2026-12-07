@@ -8,7 +8,7 @@
 
   ############################################################   VIDEO_PLAYER
 
-    vlc                           ##VLC!!
+   #vlc                           ##VLC!!
    #vlc-bittorrent
     mpv                           ##MPV backend
    #mpv-handler                   ##For web
@@ -126,5 +126,16 @@
    ++
 
   config.my.software.multimedia.include;
+
+  programs = {
+
+    vlc = {
+      enable = true;
+      package = pkgs.vlc;
+     #plugins = [ pkgs.vlc-bittorrent ];
+     #chromecast.openFirewall = true;
+    };
+
+  };
 
 };}
