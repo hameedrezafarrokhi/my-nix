@@ -12,14 +12,14 @@
     mypkgs.unstable.hifile
    #pkgs.hifile
 
-    pkgs.worker
+   #pkgs.worker
 
    #pkgs.dux-file
 
    #pkgs.spacedrive
 
    #pkgs.nemo                          ##Cinnamon filemanager
-   #pkgs.nemo-with-extensions          ##Cinnamon filemanager
+    pkgs.nemo-with-extensions          ##Cinnamon filemanager
 
    #pkgs.nautilus                      ##Gnome filemanager
 
@@ -58,14 +58,12 @@
     pkgs.file                          ##file utility like mime type finder
 
    #pkgs.smartsynchronize # WARNING 26.11 build fail
-    pkgs.mucommander
-    pkgs.gnome-commander
-    pkgs.doublecmd
-    pkgs.xfe
+   #pkgs.mucommander
+   #pkgs.gnome-commander
+   #pkgs.doublecmd
+   #pkgs.xfe
 
-    pkgs.meld
-
-    pkgs.mc
+   #pkgs.mc
 
   ] ) config.my.software.files.exclude)
 

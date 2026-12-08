@@ -49,6 +49,7 @@
     drawy
 
     kdePackages.kompare           ##Compare Documents and Texts
+    meld
 
    #morphosis                     ##Convert docs
    #gnome-frog                    ##PDF/img text extractor

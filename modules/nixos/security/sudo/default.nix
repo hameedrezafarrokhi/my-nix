@@ -85,6 +85,14 @@ in
 
     };
 
+    environment.variables = {
+      # to turn off the red bg color that run0 has for sudo commands
+      "SYSTEMD_TINT_BACKGROUND" = 0;
+      # For Colors Use:
+      # run0 --background="5;44" echo hello
+      # 40-49 are colors; 0-10 are modes, (also supports RGB valuse as a third param)
+    };
+
   };
 
 }
