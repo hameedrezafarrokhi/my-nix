@@ -8,6 +8,7 @@
 
    #htop                          ##System monitor cli
    #btop
+    dux-gop
 
    #mission-center                ##Mission control center
     resources                     ##Mission control center

@@ -21,6 +21,10 @@
         enable = true;
         editor = true; # RECOMMENDED TO SET FALSE!
         configurationLimit = 6;
+        bootCounting = {
+          enable = true;
+          tries = 3;
+        };
         consoleMode = "max";
        #editor = false;
         sortKey = "nixos";

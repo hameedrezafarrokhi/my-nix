@@ -13,8 +13,9 @@ in
   config = lib.mkIf cfg.enable {
 
     security = {
+
       sudo = {
-        enable = true;
+        enable = false;
         package = pkgs.sudo;
         wheelNeedsPassword = false;
         execWheelOnly = false;
@@ -67,6 +68,20 @@ in
      # #  };
      # #};
      #};
+
+      run0 = {
+        enable = true;
+        wheelNeedsPassword = false;
+        enableSudoAlias = true;
+        sudo-shim = {
+          enable = true;
+          package = pkgs.run0-sudo-shim;
+        };
+        persistentAuth = {
+          enable = true; # (Timeout configurable via security.polkit.settings.Polkitd.ExpirationSeconds)
+          enableRemote = false;
+        };
+      };
 
     };
 

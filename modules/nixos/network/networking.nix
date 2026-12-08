@@ -66,6 +66,7 @@
 
    #firewall = {
    #  enable = lib.mkForce false;
+   #  checkReversePath = "loose"; # boolean or one of "strict", "loose"
    #  # Open ports in the firewall.
    # #allowedTCPPorts = [ 80 443 ];
    # #allowedUDPPortRanges = [

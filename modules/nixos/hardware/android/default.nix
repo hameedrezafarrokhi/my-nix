@@ -65,6 +65,7 @@ in
       kdeconnect = {
         enable = true;
         package = lib.mkForce config.home-manager.users.${admin}.services.kdeconnect.package;
+        openFirewall = config.programs.kdeconnect.enable;
       };
 
       droidcam.enable = true;

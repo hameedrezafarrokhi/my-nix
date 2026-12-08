@@ -13,10 +13,22 @@ in
   config = lib.mkIf cfg.enable {
 
     security = {
+
       polkit = {
+
         enable = true;
         package = pkgs.polkit;
+
+        enablePkexecWrapper = true;
+
         adminIdentities = [ "unix-group:wheel" ];
+
+        extraArgs = [ "--log-level=notice" "--no-debug" ];
+
+        settings = {
+          Polkitd.ExpirationSeconds = 300;
+        };
+
         extraConfig = ''
           polkit.addRule(function(action, subject) {
             if (

@@ -23,11 +23,11 @@ in
 
   config = lib.mkIf config.my.systemd.enable {
 
-   #systemd.user.extraConfig = ''
+   #systemd.user.settings.Manager = {
    #
-   #  DefaultTimeoutStopSec=5s
+   #  DefaultTimeoutStopSec = 5;
    #
-   #'';
+   #};
 
     environment.systemPackages = [
 

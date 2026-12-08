@@ -38,6 +38,17 @@ in
       checkConfig = true;
       checkAllErrors = true;
 
+      # supports running in “daemonless” mode by setting nix.daemon.enable = false. Under this mode all store operations must go through the local store type, which typically requires root permissions.
+      daemon.enable = config.nix.enable;
+
+      daemonUser = "root";
+      daemonIOSchedPriority = 4;
+      daemonIOSchedClass = "best-effort";# one of "best-effort", "idle"
+      daemonGroup = "root";
+      daemonCPUSchedPolicy = "other"; # one of "other", "batch", "idle"
+
+      buildLogRetention = "14d";
+
      #nix.registry = {};           #For flake stuff
       channel.enable = true;
      #nixPath = ''

@@ -12,7 +12,13 @@ in
 
   config = lib.mkIf cfg.enable {
 
-    boot.supportedFilesystems = [ "ntfs" ];
+   #boot.supportedFilesystems = [ "ntfs" ];
+    boot.supportedFilesystems = {
+      ntfs = true;
+     #ntfs-3g = true; # DEPROCATED
+     #btrfs = true;
+     #zfs = lib.mkForce false;
+    };
 
     services.udisks2 = {
       enable = true;
@@ -59,13 +65,21 @@ in
 
     environment.systemPackages = with pkgs; [
 
-      ntfs3g                        ##Protocol for NTFS
-     #samba4Full                         ##Protocol for NAS
+     #ntfs3g                        ##Protocol for NTFS
+     #samba4Full                    ##Protocol for NAS
       nfs-utils                     ##Protocol for NAS
       fuse                          ##allows filesystems for stuff
      #fuse3                         ##another version of FUSE
 
     ];
+
+    programs = {
+      fuse = {
+        enable = true;
+        userAllowOther = true;
+        mountMax = 1000;
+      };
+    };
 
   };
 
