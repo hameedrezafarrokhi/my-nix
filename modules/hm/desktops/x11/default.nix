@@ -916,6 +916,7 @@ in
       (pkgs.xmenu.override {
         imlib2 = pkgs.imlib2Full;
       })
+      pkgs.xsecurelock
 
       cursor-shake
       cursor

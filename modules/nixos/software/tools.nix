@@ -74,8 +74,11 @@
    #kdePackages.kcron
     peaclock                       ##CLI Clock and Task Timer utils
 
+    # DXVK 3.x requires Wine 10.0 or newer and a Vulkan 1.4-capable driver, and removes the DXVK_FRAME_RATE environment variable; use dxvk.maxFrameRate instead
    #dxvk
+   #dxvk_3
    #dxvk_2
+   #dxvk_1
    #vulkan-tools
    #libva-utils
    #clinfo

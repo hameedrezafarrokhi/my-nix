@@ -6,10 +6,8 @@
 
   (utils.removePackagesByName ( with pkgs; [
 
-   #libreoffice-qt6-fresh         ##Office (qt/kde unwrapped)
-   #libreoffice-fresh             ##Office (rolling)
-   #libreoffice                   ##Office (stable)          # lots of overrides
-    libreoffice-stable            ##Office (stable Another)
+    libreoffice                   ##Office         # lots of overrides
+   #libreoffice-qt
 
    #onlyoffice-desktopeditors     ##Office only!
 
