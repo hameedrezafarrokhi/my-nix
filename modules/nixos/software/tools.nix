@@ -144,6 +144,7 @@
     cargo
     rustc
     gcc
+    lua
 
     toml2nix
     yaml2nix
@@ -281,6 +282,8 @@
     keepwn
 
     xournalpp
+
+    powertop
 
    #vice # Emulators for a variety of 8-bit Commodore computers
 

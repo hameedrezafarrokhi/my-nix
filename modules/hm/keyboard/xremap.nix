@@ -149,44 +149,44 @@ let
   vol-up = pkgs.writeShellScriptBin "vol-up" ''
     pamixer -i 2 --allow-boost &
     pw-play $HOME/.local/share/desktop-sounds/focus &
-    if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
-      pkill herbvolume
-      herbvolume 'Vol' && pwvucontrol || pavucontrol
-    else
-      herbvolume 'Vol' && pwvucontrol || pavucontrol
-    fi
+    #if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
+    #  pkill herbvolume
+    #  herbvolume 'Vol' && pwvucontrol || pavucontrol
+    #else
+    #  herbvolume 'Vol' && pwvucontrol || pavucontrol
+    #fi
   '';
 
   vol-down = pkgs.writeShellScriptBin "vol-down" ''
     pamixer -d 2 --allow-boost &
     pw-play $HOME/.local/share/desktop-sounds/focus &
-    if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
-      pkill herbvolume
-      herbvolume 'Vol' && pwvucontrol || pavucontrol
-    else
-      herbvolume 'Vol' && pwvucontrol || pavucontrol
-    fi
+    #if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
+    #  pkill herbvolume
+    #  herbvolume 'Vol' && pwvucontrol || pavucontrol
+    #else
+    #  herbvolume 'Vol' && pwvucontrol || pavucontrol
+    #fi
   '';
 
   vol-mute = pkgs.writeShellScriptBin "vol-mute" ''
     MUTE_GET=$(pamixer --get-mute)
     pamixer -t &
     pw-play $HOME/.local/share/desktop-sounds/focus &
-    if [[ $MUTE_GET == "true" ]]; then
-      if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
-        pkill herbvolume
-        herbvolume 'Vol' && pwvucontrol || pavucontrol
-      else
-        herbvolume 'Vol' && pwvucontrol || pavucontrol
-      fi
-    else
-      if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
-        pkill herbvolume
-        herbvolume 'Mut' && pwvucontrol || pavucontrol
-      else
-        herbvolume 'Mut' && pwvucontrol || pavucontrol
-      fi
-    fi
+    #if [[ $MUTE_GET == "true" ]]; then
+    #  if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
+    #    pkill herbvolume
+    #    herbvolume 'Vol' && pwvucontrol || pavucontrol
+    #  else
+    #    herbvolume 'Vol' && pwvucontrol || pavucontrol
+    #  fi
+    #else
+    #  if [[ $(pgrep herbvolume | wc -l) -gt 4 ]]; then
+    #    pkill herbvolume
+    #    herbvolume 'Mut' && pwvucontrol || pavucontrol
+    #  else
+    #    herbvolume 'Mut' && pwvucontrol || pavucontrol
+    #  fi
+    #fi
   '';
 
   xremap-volume = pkgs.writeShellScriptBin "xremap-volume" ''

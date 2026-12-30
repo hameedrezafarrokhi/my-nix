@@ -2,13 +2,15 @@
 
 let
 
+  driver = "nvidia"; # "nvidia" or "nouveau"
+
   proton-sarek-async = pkgs.callPackage ../../myPackages/sarek.nix { };
 
 in
 
 { config = lib.mkIf (config.my.hardware.gpu == "nvidia-660m") {
 
-  nixpkgs.config = {
+  nixpkgs.config = lib.mkIf (driver == "nvidia") {
     nvidia.acceptLicense = true;
     cudaSupport = false;
    #cudaCapabilities = [ <target-architectures> ]; # Example: [ "8.9" ]
@@ -134,7 +136,7 @@ in
       ];
     };
 
-    nvidia = {
+    nvidia = lib.mkIf (driver == "nvidia") {
      #enabled = lib.mkForce true;
       package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
 
@@ -183,8 +185,8 @@ in
         };
       };
     };
-    nvidia-container-toolkit = {
-      enable = true;
+    nvidia-container-toolkit = lib.mkIf (driver == "nvidia") {
+      enable = false;
       package = pkgs.nvidia-container-toolkit;
      #mounts = [ ]; # submodules
      #extraArgs = [ ];
@@ -213,7 +215,8 @@ in
 
   services = {
 
-    xserver = {
+    xserver = lib.mkIf (driver == "nvidia") {
+
       videoDrivers = [
 
         "nvidia"         # WARNING NVIDIA SHOULD PREFERABLY BE THE ONLY ONE
@@ -224,6 +227,40 @@ in
        #"fbdev"
 
       ];  # Load NVIDIA driver for Xorg and Wayland
+
+#      serverLayoutSection = ''
+#        Identifier     "Layout0"
+#        Screen      0  "Screen0"
+#      '';
+#
+#     deviceSection = ''
+#       Identifier     "Device0"
+#       Driver         "nvidia"
+#       Option         "NoLogo" "1"
+#     '';
+#
+#     screenSection = ''
+#       Identifier     "Screen0"
+#       Device         "Device0"
+#       DefaultDepth    24
+#     '';
+#
+#     serverFlagsSection = ''
+#       Option "IgnoreABI" "1"
+#     '';
+
+#     deviceSection = ''
+#Identifier "Device-nvidia[0]"
+#Driver "nvidia"
+#VendorName     "NVIDIA Corporation"
+#
+#
+#Option "SidebandSocketPath" "/run/nvidia-xdriver/"
+#BusID "PCI:1:0:0"
+#Option "AllowExternalGpus"
+#Option "AllowEmptyInitialConfiguration"
+#     '';
+
     };
 
     lact = {                        # OverClocking GUI App

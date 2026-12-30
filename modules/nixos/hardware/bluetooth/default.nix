@@ -40,6 +40,16 @@
 
     services.blueman.enable = false;
 
+   #services.adw-bluetooth = {
+   #  enable = true;
+   #  package = pkgs.adw-bluetooth;
+   #};
+   #systemd.user.services.adw-bluetooth-daemon = {
+   #  unitConfig = {
+   #    ConditionEnvironment = "XDG_CURRENT_DESKTOP=none";
+   #  };
+   #};
+
     environment.systemPackages = with pkgs; [
 
      #bluez
@@ -47,6 +57,7 @@
      #blueman
      #bluedevil
       bluetui
+     #adw-bluetooth
 
     ];
 

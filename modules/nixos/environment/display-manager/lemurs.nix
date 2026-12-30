@@ -1,6 +1,6 @@
 { config, pkgs, lib, ... }:
 
-{ config = lib.mkIf (config.my.display-manager == "lemur") {
+{ config = lib.mkIf (config.my.display-manager == "lemurs") {
 
   services.xserver.enable = true;
 

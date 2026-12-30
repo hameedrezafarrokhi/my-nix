@@ -60,7 +60,7 @@
       xpra.enable = false;
       vnc.enable =  false;
     };
-    display-manager = "sddm";
+    display-manager = "ly";
     defaultSession = "none+bspwm"; # "plasma";
     desktops = [
 
