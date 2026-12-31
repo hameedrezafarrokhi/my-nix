@@ -559,7 +559,8 @@
            #file-manager = "org.kde.dolphin";
            #file-alt = "dolphin";
             file-manager = "HiFile";
-            file-alt = "hifile";
+           #file-alt = "hifile";
+            file-alt = "hifile-wrapper";
 
             browser = "brave-origin";
             browser-alt-name = "brave-origin";

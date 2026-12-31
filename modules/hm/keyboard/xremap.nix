@@ -10,6 +10,10 @@ let
     grim -g "$(slurp)" ~/Pictures/Screenshot-$(date +%F_%H-%M-%S).png && notify-send -t 7000 "Screenshot saved" "Saved to ~/Pictures"
   '';
 
+  hifile-wrapper = pkgs.writeShellScriptBin "hifile-wrapper" ''
+    QT_PLUGIN_PATH= hifile "$@"
+  '';
+
   ccenter = pkgs.writeShellScriptBin "ccenter" ''
     if pgrep better-control > /dev/null; then
       if pgrep bspwm > /dev/null; then
@@ -329,6 +333,7 @@ in
     xremap-sleep
     xremap-loop
    #vlc-env
+    hifile-wrapper
 
     vol-up
     vol-down
@@ -378,6 +383,7 @@ in
        # launch: [ "bash", "${config.home.homeDirectory}/.local/state/home-manager/gcroots/current-home/home-path/share/applications/org.kde.dolphin.desktop" ]
 
     # "bash", "${config.home.homeDirectory}/.local/state/home-manager/gcroots/current-home/home-path/share/applications/org.kde.dolphin.desktop"
+
 
     yamlConfig = ''
 
@@ -539,7 +545,7 @@ in
                             t:
                               launch: [ "thunar" ]
                             h:
-                              launch: [ "hifile" ]
+                              launch: [ "hifile-wrapper" ]
                     t:
                       remap:
                             k:

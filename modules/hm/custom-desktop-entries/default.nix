@@ -90,6 +90,19 @@ in
           Keywords="files;file management;file browsing;Explorer;Finder;";
         };
       };
+      "HiFile" = {
+        type = "Application";
+        name = "HiFile";
+        comment = "The best file manager at your service";
+        exec = "hifile-wrapper"; # QT_PLUGIN_PATH=
+        icon = "HiFile";
+        categories = [ "Utility" "FileManager" ];
+        settings = {
+          StartupWMClass = "HiFile";
+          X-AppImage-Version = "0.10.4.0";
+         #StartupWMClass = "app.hifile.www.HiFile";
+        };
+      };
 
 
 ############## REMOVING AUTO GENERATED AND UNWANTED AUTOSTARTS

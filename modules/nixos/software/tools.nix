@@ -303,7 +303,7 @@
    #mypkgs.stable.CuboCore.coretime
    #mypkgs.old-stable.simple-mtpfs # WARNING REMOVED PACKAGE (unmaintained upstream)
    #mypkgs.old-stable.keeweb # WARNING REMOVED PACKAGE (unmaintained upstream)
-    mypkgs.unstable.gnome-secrets # WARNING 26.11 build fail
+    mypkgs.stable.gnome-secrets # WARNING 26.11 build fail
 
     (pkgs.writeShellScriptBin "color-image" ''
       ffmpeg -f lavfi -i color=c=#$1:s=1920x1080:d=1 -frames:v 1 $1.png
