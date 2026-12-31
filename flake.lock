@@ -671,6 +671,7 @@
         "stable": "stable",
         "stylix": "stylix",
         "unstable": "unstable",
+        "xlibre-nixos": "xlibre-nixos",
         "xremap-flake": "xremap-flake",
         "ytm-player": "ytm-player"
       }
@@ -858,6 +859,22 @@
       "original": {
         "type": "tarball",
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "xlibre-nixos": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797993701,
+        "narHash": "sha256-JN7nn1IAlMIsDTZlg22Y5zPcxRXM0F0xdxLC2X70JrM=",
+        "owner": "r1w1s1",
+        "repo": "xlibre-nixos",
+        "rev": "2da226289feda33450194aceb0f6f733ec743c03",
+        "type": "github"
+      },
+      "original": {
+        "owner": "r1w1s1",
+        "repo": "xlibre-nixos",
+        "type": "github"
       }
     },
     "xremap": {

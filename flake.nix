@@ -33,7 +33,8 @@
 
   # 3rd_PARTY
 #     xlibre-overlay = { url = "git+https://codeberg.org/takagemacoed/xlibre-overlay?ref=dev-26.11"; };
-#     xlibre-overlay = { url = ./xlibre-overlay-new; };
+        xlibre-nixos = { url = "github:r1w1s1/xlibre-nixos";
+                                flake = false; };
 
          nix-flatpak = { url = "github:gmodena/nix-flatpak/?ref=latest"; };
         xremap-flake = { url = "github:xremap/nix-flake";
@@ -118,7 +119,9 @@
 #     fallback = import inputs.fallback   {system=system;config=pkgsConf;};
     };
     myOverlays = [
+
      #inputs.nur.overlays.default
+
       (final: prev: {
         plasma-panel-colorizer = prev.plasma-panel-colorizer.overrideAttrs {
           postInstall = "chmod 755 $out/share/plasma/plasmoids/luisbocanegra.panel.colorizer/contents/ui/tools/list_presets.sh";
@@ -126,6 +129,16 @@
       })
 
      #(import ./xlibre-nixos/overlay.nix)
+      (import "${inputs.xlibre-nixos}/overlay.nix")
+      (final: prev: {
+        xlibre-xserver = prev.xlibre-xserver.overrideAttrs (old: {
+          mesonFlags = (old.mesonFlags or [ ]) ++ [
+            "-Dlegacy_nvidia_padding=true"
+          ];
+          hardeningDisable = [ "bindnow" "relro" ]; # Maybe Not Needed ?
+        });
+        xorg-server = final.xlibre-xserver;
+      })
 
     ];
 
