@@ -33,6 +33,7 @@
 
   # 3rd_PARTY
 #     xlibre-overlay = { url = "git+https://codeberg.org/takagemacoed/xlibre-overlay?ref=dev-26.11"; };
+#     xlibre-overlay = { url = ./xlibre-overlay-new; };
 
          nix-flatpak = { url = "github:gmodena/nix-flatpak/?ref=latest"; };
         xremap-flake = { url = "github:xremap/nix-flake";

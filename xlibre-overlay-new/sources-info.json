@@ -1,0 +1,132 @@
+[
+  {
+    "REPO": "xserver",
+    "PREFIX": "xlibre-xserver",
+    "VERSION": "25.3.0"
+  },
+  {
+    "REPO": "xf86-input-elographics",
+    "PREFIX": "xlibre-xf86-input-elographics",
+    "VERSION": "25.0.1"
+  },
+  {
+    "REPO": "xf86-input-evdev",
+    "PREFIX": "xlibre-xf86-input-evdev",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-input-joystick",
+    "PREFIX": "xlibre-xf86-input-joystick",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-input-keyboard",
+    "PREFIX": "xlibre-xf86-input-keyboard",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-input-libinput",
+    "PREFIX": "xlibre-xf86-input-libinput",
+    "VERSION": "25.0.2"
+  },
+  {
+    "REPO": "xf86-input-mouse",
+    "PREFIX": "xlibre-xf86-input-mouse",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-input-synaptics",
+    "PREFIX": "xlibre-xf86-input-synaptics",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-input-vmmouse",
+    "PREFIX": "xlibre-xf86-input-vmmouse",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-input-void",
+    "PREFIX": "xlibre-xf86-input-void",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-input-wacom",
+    "PREFIX": "xlibre-xf86-input-wacom",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-amdgpu",
+    "PREFIX": "xlibre-xf86-video-amdgpu",
+    "VERSION": "25.1.3"
+  },
+  {
+    "REPO": "xf86-video-ast",
+    "PREFIX": "xlibre-xf86-video-ast",
+    "VERSION": "25.0.1"
+  },
+  {
+    "REPO": "xf86-video-ati",
+    "PREFIX": "xlibre-xf86-video-ati",
+    "VERSION": "25.0.1"
+  },
+  {
+    "REPO": "xf86-video-dummy",
+    "PREFIX": "xlibre-xf86-video-dummy",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-fbdev",
+    "PREFIX": "xlibre-xf86-video-fbdev",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-geode",
+    "PREFIX": "xlibre-xf86-video-geode",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-intel",
+    "PREFIX": "xlibre-xf86-video-intel",
+    "VERSION": "25.0.3"
+  },
+  {
+    "REPO": "xf86-video-mga",
+    "PREFIX": "xlibre-xf86-video-mga",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-nouveau",
+    "PREFIX": "xlibre-xf86-video-nouveau",
+    "VERSION": "25.0.1"
+  },
+  {
+    "REPO": "xf86-video-nv",
+    "PREFIX": "xlibre-xf86-video-nv",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-qxl",
+    "PREFIX": "xlibre-xf86-video-qxl",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-r128",
+    "PREFIX": "xlibre-xf86-video-r128",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-siliconmotion",
+    "PREFIX": "xlibre-xf86-video-siliconmotion",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-vesa",
+    "PREFIX": "xlibre-xf86-video-vesa",
+    "VERSION": "25.0.0"
+  },
+  {
+    "REPO": "xf86-video-vmware",
+    "PREFIX": "xlibre-xf86-video-vmware",
+    "VERSION": "25.0.1-rc1"
+  }
+]
