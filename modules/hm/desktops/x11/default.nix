@@ -802,6 +802,21 @@ let
     mv "$CACHE/new6.png" "$CACHE/old6.png"
   '';
 
+  xcompzoom = pkgs.writeShellScriptBin "xcompzoom" ''
+    # zoom-step in|out|off: zoom the desktop in or out by 1.2x, within 1x to 16x.
+    z=$(xprop -root _SCREEN_ZOOM | sed -n 's/.* = //p')
+    case $1 in
+    in) z=$((''${z:-65536} * 6 / 5)) ;;
+    out) z=$((''${z:-65536} * 5 / 6)) ;;
+    *) z=0 ;;
+    esac
+    if [ "$z" -le 65536 ]; then
+      xprop -root -remove _SCREEN_ZOOM
+    else
+      xprop -root -f _SCREEN_ZOOM 32c -set _SCREEN_ZOOM $((z < 1048576 ? z : 1048576))
+    fi
+  '';
+
 in
 
 {
@@ -879,6 +894,8 @@ in
 
     home.packages = [
       pkgs.picom
+      pkgs.fastcompmgr
+      pkgs.xcompmgr
       pkgs.feh
      #mypkgs.old-stable.nitrogen # WARNING REMOVED PACKAGE (gtk2 dep)
       pkgs.xsetroot
@@ -949,6 +966,8 @@ in
       live-bg-manual
       paperview-rofi
       xworkspace-notif
+
+      xcompzoom
 
       live-xwin-load
       live-xwin

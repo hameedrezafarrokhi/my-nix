@@ -571,7 +571,9 @@
   #++ [(pkgs.callPackage ../myPackages/monocle-zoom.nix { })]
   #++ [(pkgs.callPackage ../myPackages/zrs.nix { })]
 
-  #++ [(pkgs.callPackage ../myPackages/kdocker.nix { })]
+   ++ [(pkgs.callPackage ../myPackages/kdocker.nix { })]
+
+   ++ [(pkgs.callPackage ../myPackages/xcompmgr-zoom.nix { })]
 
   #++ [(pkgs.callPackage ../myPackages/count-clicks.nix { })]
   #++ [(pkgs.callPackage ../myPackages/xqlock.nix { })]
