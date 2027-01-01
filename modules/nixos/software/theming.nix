@@ -1,5 +1,11 @@
 { config, lib, pkgs, mypkgs, utils, ... }:
 
+let
+
+  base16-shell = pkgs.callPackage ../myPackages/base16shell.nix { };
+
+in
+
 { config = lib.mkIf (config.my.software.theming.enable) {
 
   environment.systemPackages =
@@ -65,6 +71,10 @@
    #sunpaper   # LARGE SIZE
     lutgen-studio
 
+    base16-shell-preview
+    base16-schemes
+   #base16-universal-manager
+
 
   ] ) config.my.software.theming.exclude)
 
@@ -77,5 +87,9 @@
   [
    #mypkgs.stable.gradience                     ##Theming for gtk2/3/4
   ];
+
+  environment.variables = {
+    "BASE16_SHELL" = "${base16-shell}/share/base16-shell/";
+  };
 
 };}

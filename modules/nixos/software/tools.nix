@@ -575,6 +575,8 @@
 
    ++ [(pkgs.callPackage ../myPackages/xcompmgr-zoom.nix { })]
 
+   ++ [(pkgs.callPackage ../myPackages/base16shell.nix { })]
+
   #++ [(pkgs.callPackage ../myPackages/count-clicks.nix { })]
   #++ [(pkgs.callPackage ../myPackages/xqlock.nix { })]
   #++ [(pkgs.callPackage ../myPackages/flackern.nix { })] # build fails
